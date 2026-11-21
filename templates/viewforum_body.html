@@ -1,0 +1,177 @@
+<div class="derpy_tpclist_forums">{BOARD_INDEX}</div>
+<h1 class="page-title">
+	<a href="{U_VIEW_FORUM}">{FORUM_NAME}</a>
+</h1>
+<!-- BEGIN switch_forum_desc -->
+<div class="derpy_tpclist_desc">
+    {SINGLE_FORUM_DESC}
+</div>
+<!-- END switch_forum_desc -->
+<style>
+.derpy_tpclist_forums .derpyctg_header h2 {
+    font-size: 4rem;
+    padding: 0;
+}
+
+.derpy_tpclist_forums h2 strong {
+    font-weight: 400;
+}
+
+.derpy_tpclist_forums:not(:empty) + .page-title {
+	margin-top: 20px;
+}
+
+.derpy_tpclist_forums .derpy_categ {
+    margin: 0;
+}
+
+.derpy_tpclist_desc {
+	margin: 20px 0 0;
+}
+
+.derpy_tpclist_desc .derpyctg_img {
+    display: none;
+}
+
+.derpy_tpclist_desc .derpyctg_desc {
+    padding: 0;
+}
+
+.derpy_tpclist_desc .derpyctg_desc>div {
+    padding: 0 25px;
+    max-height: unset;
+}
+
+.sort-form {
+    display: none;
+    position: absolute;
+    right: 0;
+    z-index: 999;
+    background: var(--derpy_fond);
+    border: 1px solid var(--derpy_acct);
+    border-radius: 20px;
+    top: calc(100% + 6px);
+    padding: 0 15px 15px;
+    width: 100%;
+    max-width: 270px;
+}
+
+.expanded+.sort-form {
+    display: block;
+}
+
+.sort-label {
+    font-weight: 700;
+    margin: 8px 0 0 0;
+}
+
+.sort-opts {
+    margin: 0 -5px 9px -10px;
+}
+
+.sort-opts label {
+    margin: 0 5px;
+}
+</style>
+<div class="derpy_sujs_outils">
+    <!-- BEGIN topicpagination -->
+		<div class="pagination">
+			{PAGINATION}
+		</div>
+	<!-- END topicpagination -->
+    <div class="derpy_sujs_boutons">
+		<!-- BEGIN switch_user_authpost -->
+			<a href="{U_POST_NEW_TOPIC}" rel="nofollow" {S_POST_NEW_TOPIC} title="{T_POST_NEW_TOPIC}" class="derpy_sujs_btn_new">
+                <span class="derpy_sujs_new">Nouveau</span>
+                <span class="derpy_sujs_lock">Verrouillé</span>
+            </a>
+		<!-- END switch_user_authpost -->
+		<!-- BEGIN switch_user_authreply -->
+			<a href="{U_POST_REPLY_TOPIC}" {S_POST_REPLY_TOPIC} title="{T_POST_REPLY_TOPIC}" class="derpy_sujs_btn_rep">
+                <span class="derpy_sujs_rep">Répondre</span>
+                <span class="derpy_sujs_lock">Verrouillé</span>
+            </a>
+		<!-- END switch_user_authreply -->
+		<!-- BEGIN switch_user_authnoreply -->
+			<a href="{U_LOGIN_REPLY_TOPIC}" title="{T_LOGIN_REPLY_TOPIC}" class="derpy_sujs_login">
+				Connexion
+			</a>
+		<!-- END switch_user_authnoreply -->
+	</div>
+</div>
+
+{TOPICS_LIST_BOX}
+
+<div class="derpy_sujs_outils">
+    <!-- BEGIN topicpagination -->
+		<div class="pagination">
+			{PAGINATION}
+		</div>
+	<!-- END topicpagination -->
+    <div class="derpy_sujs_boutons">
+		<!-- BEGIN switch_user_authpost -->
+			<a href="{U_POST_NEW_TOPIC}" rel="nofollow" {S_POST_NEW_TOPIC} title="{T_POST_NEW_TOPIC}" class="derpy_sujs_btn_new">
+                <span class="derpy_sujs_new">Nouveau</span>
+                <span class="derpy_sujs_lock">Verrouillé</span>
+            </a>
+		<!-- END switch_user_authpost -->
+		<!-- BEGIN switch_user_authreply -->
+			<a href="{U_POST_REPLY_TOPIC}" {S_POST_REPLY_TOPIC} title="{T_POST_REPLY_TOPIC}" class="derpy_sujs_btn_rep">
+                <span class="derpy_sujs_rep">Répondre</span>
+                <span class="derpy_sujs_lock">Verrouillé</span>
+            </a>
+		<!-- END switch_user_authreply -->
+		<!-- BEGIN switch_user_authnoreply -->
+			<a href="{U_LOGIN_REPLY_TOPIC}" title="{T_LOGIN_REPLY_TOPIC}" class="derpy_sujs_login">
+				Connexion
+			</a>
+		<!-- END switch_user_authnoreply -->
+	</div>
+</div>
+
+<div class="derpy_suj_watch">
+    <div class="derpy_suj_watchliens">{S_WATCH_FORUM} · <a href="{U_MARK_READ}">{L_MARK_TOPICS_READ}</a></div>
+    <!-- BEGIN switch_sort_options -->
+		<div id="sort-box">
+			<span id="sort-btn" class="derpy_bouton">{switch_sort_options.L_SORT}</span>
+			<form method="post" class="module sort-form">
+				<div class="h3">{switch_sort_options.L_SORT_BY}</div>
+				<select name="sort_method">
+                    {switch_sort_options.S_OPTIONS}
+				</select>
+				<div class="sort-label">{switch_sort_options.L_ORDER}</div>
+				<div class="sort-opts">
+					<label><input type="radio" name="sort_order" id="sort_order_d" value="0" {switch_sort_options.DESC_CHECKED}/> {switch_sort_options.L_DESC}</label>
+					<label><input type="radio" name="sort_order" id="sort_order_a" value="1" {switch_sort_options.ASC_CHECKED}/> {switch_sort_options.L_ASC}</label>
+				</div>
+				<input class="button1" type="submit" value="{switch_sort_options.L_SORT}"/>
+			</form>
+		</div>
+
+		<script type="text/javascript">
+			//<![CDATA[
+			$(document).ready(function() {
+				var sort_btn = $('#sort-btn');
+				sort_btn.on('click', function() {
+					sort_btn.toggleClass('expanded');
+				});
+
+				document.onclick = function(e){
+					if ($(e.target).parents('#sort-box').length==0) {
+						document.getElementById('sort-btn').classList.remove('expanded');
+					}
+				};
+			});
+			//]]>
+		</script>
+	<!-- END switch_sort_options -->
+</div>
+
+<div class="derpy_titrepaqeel derpy_perms"><strong>Permissions</strong> de ce forum <i class="fa-solid fa-arrow-down"></i></div>
+<div class="panel">
+    <div class="inner">
+        <fieldset>
+		    {S_AUTH_LIST}
+        </fieldset>
+	</div>
+</div>
