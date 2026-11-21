@@ -1,0 +1,39 @@
+<style>
+    .derpy_titreprofil strong{
+        color:var(--derpy_fond2);
+    }
+</style>
+<h1 class="page-title derpy_titreprofil">{L_VIEWING_PROFILE}</h1>
+<div class="panel">
+	<div class="inner">
+        <fieldset>
+            <p style="text-align:center">{POSTER_RANK}<br/>{RPG_IMAGE}</p>
+        </fieldset>
+    </div>
+</div>
+<div class="derpy_rpg_colonnes">
+    <div class="panel">
+        <div class="inner">
+            <!-- BEGIN rpg_fields_left -->
+            <fieldset>
+                <dl>
+                    <dt><label>{rpg_fields_left.F_NAME} :</label></dt>
+                    <dd>{rpg_fields_left.F_VALUE_NEW}</dd>
+                </dl>
+            </fieldset>
+            <!-- END rpg_fields_left -->
+        </div>
+    </div>
+    <div class="panel">
+        <div class="inner">
+            <!-- BEGIN rpg_fields -->
+            <fieldset>
+                <dl>
+                    <dt><label>{rpg_fields.F_NAME} :</label></dt>
+                    <dd>{rpg_fields.F_VALUE_NEW}</dd>
+                </dl>
+            </fieldset>
+            <!-- END rpg_fields -->
+        </div>
+	</div>
+</div>
