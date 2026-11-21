@@ -1,0 +1,48 @@
+<div class="panel">
+  <div class="inner">
+
+  <h2 class="h3">{POLL_QUESTION}</h2>
+    <div class="derpy_suj_sond_fermer">{CLOSE_POLL}</div>
+	<fieldset>
+	<!-- BEGIN poll_option -->
+	<dl>
+          <dt class="poll-bar">
+            <div class="poll-bar-bloc"><div class="poll-bar-bar" style="width: {poll_option.POLL_OPTION_PERCENT};"></div></div>
+            <div>{poll_option.POLL_OPTION_RESULT} - {poll_option.POLL_OPTION_PERCENT}</div>
+          </dt>
+		<dd>
+                  <label>{poll_option.POLL_OPTION_CAPTION}</label>
+                  <!-- BEGIN option_voters -->
+		<div class="derpy_suj_sond_voters"><i class="fa-solid fa-arrow-right"></i> {poll_option.option_voters.POLL_OPTION_VOTERS}</div>
+		<!-- END option_voters -->
+		</dd>
+		
+	</dl>
+	<!-- END poll_option -->
+	<dl>
+		<dt></dt>
+		<dd><strong>{L_TOTAL_VOTES} : {TOTAL_VOTES}</strong></dd>
+		<!-- BEGIN cancel_vote -->
+		<dd><b><a href="{U_CANCEL_VOTE}">{L_CANCEL_VOTE}</a></b></dd>
+		<!-- END cancel_vote -->
+	</dl>
+          <dl class="derpy_suj_sond_allvoters">
+            <dt></dt>
+            <dd>{ALL_POLL_VOTERS_LIST}</dd>
+          </dl>
+	<!-- BEGIN switch_back_to_vote -->
+	<dl>
+		<dt></dt>
+		<dd><b><a href="{switch_back_to_vote.U_BACK_TO_VOTE}">{switch_back_to_vote.L_BACK}</a></b></dd>
+	</dl>
+	<!-- END switch_back_to_vote -->
+	<!-- BEGIN switch_hide_result -->
+	<div id="hide_result_msg">{L_POLL_HIDE_RESULT}</div>
+	<!-- END switch_hide_result -->
+	<dl>
+		<dt></dt>
+		<dd>{L_VOTE_EXPIRE}</dd>
+	</dl>
+	</fieldset>
+  </div>
+</div>
