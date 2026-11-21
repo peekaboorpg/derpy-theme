@@ -1,0 +1,74 @@
+<h1 class="page-title">
+	{L_SEARCH_TITLE} — {L_SEARCH_MATCHES}  
+</h1>
+
+<form action="{S_ACTION}" method="post" name="post" onsubmit="return verify_select();">
+    <div class="derpy_sujs_outils">
+        <div class="pagination">
+            {PAGINATION}
+        </div>
+    </div>
+    <div class="derpy_tpclist_bloc">
+        <ul class="derpy_tpclist_liste">
+            <!-- BEGIN searchresults -->
+            <li class="derpy_tpclist_topicbloc">
+                <div class="derpy_tpclist_topic">
+                    <div class="derpy_tpclist_topfond">
+                        <div class="derpy_tpclist_titrebloc">
+                            <div class="derpy_tpclist_folder" title="{searchresults.L_TOPIC_FOLDER_ALT}">
+                            </div>
+                            <div class="derpy_tpclist_titreaut">
+                                <div class="derpy_tpclist_titresuj">
+                                    <h3>
+                                        {searchresults.PARTICIPATE_POST_IMG}
+                                        {searchresults.TOPIC_TYPE}
+                                        <a class="topictitle" href="{searchresults.U_VIEW_TOPIC}">
+                                            {searchresults.TOPIC_TITLE}
+                                        </a>
+                                    </h3>
+                                </div>
+                                <div class="derpy_tpclist_autgoto">
+                                    <div class="derpy_tpclist_auteur">
+                                        {searchresults.L_BY}&nbsp;{searchresults.TOPIC_AUTHOR}
+                                    </div>
+                                    <div class="derpy_tpclist_pagi">{searchresults.GOTO_PAGE_NEW}</div>
+                                </div>
+                                
+                                <!-- BEGIN switch_description -->
+                                <div class="derpy_tpclist_desctopic">
+                                    {searchresults.L_IN} <a href="{searchresults.U_VIEW_FORUM}">{searchresults.FORUM_NAME}</a>
+                                </div>
+                                <!-- END switch_description -->
+                            </div>
+                        </div>
+                    
+                        <div class="derpy_tpclist_infos">
+                            <div class="derpy_tpclist_stats">
+                                <div class="derpy_tpclist_stat">
+                                    <strong>{searchresults.REPLIES}</strong>
+                                    <div>réps</div>
+                                </div>
+                                <div class="derpy_tpclist_stat">
+                                    <strong>{searchresults.VIEWS}</strong>
+                                    <div>vues</div>
+                                </div>
+                            </div>
+                            <div class="derpy_tpclist_lastp">
+                                <div class="derpy_tpclist_lastp_time">{searchresults.LAST_POST_TIME}</div>
+                                <div class="derpy_tpclist_lastp_aut">{searchresults.LAST_POST_AUTHOR}</div>
+                                <div class="derpy_tpclist_lastp_icon">{searchresults.LAST_POST_IMG}</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </li>
+            <!-- END searchresults -->
+        </ul>
+    </div>
+
+    <div class="derpy_sujs_outils">
+        <div class="pagination">
+            {PAGINATION}
+        </div>
+    </div>
+</form>
