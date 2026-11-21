@@ -1,7 +1,7 @@
 // A placer sur l'index et visible de tous y compris les invités //
 
 document.addEventListener("DOMContentLoaded", function () {
-  const forum = '/f5-preliens',
+  const forum = '/f5-preliens', /*-URL du sous-forum des préliens-*/
     liste = '.derpy_preliens_liste ul',
     topics = '.derpy_tpclist_topicbloc',
     lientitre = '.topictitle',
