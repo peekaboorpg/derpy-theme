@@ -1,0 +1,1256 @@
+<style>
+/*-Sujets-*/
+.derpy_titresuj {
+    padding: 20px 30px;
+    display: flex;
+    justify-content: center;
+    text-align: center;
+    flex-wrap: wrap;
+    font-size: 3.2rem;
+}
+
+.derpy_titrelien {
+    width: 100%;
+    margin: 0 0 9px;
+}
+
+.derpy_titresuj i {
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--derpy_fond);
+}
+.derpy_titresuj_fav{
+    font-size:0;
+}
+#push-bell {
+    margin: 0 12px 0 0;
+}
+
+.derpy_suj_illuimg,
+.derpy_suj_illuimg .label,
+.derpy_el,
+.online .derpy_hl,
+.derpy_suj_profil_champs>label,
+.derpy_suj_prof_chp:has(img[alt="Illustration"]),
+.derpy_suj_profil_contact img,
+.derpy-outil:has(a[href=""]),
+.derpy_suj_votes_liste:has(p[style="display: none;"] + p[style="display: none;"]),
+.derpy_suj_reput:has(.derpy_reput_sticky:empty),
+.derpy_suj_votes_liste:empty,
+.derpy_suj_reput:has(.derpy_suj_votes:only-child:empty),
+.derpy_suj_votes:empty,
+.derpy_suj_rpgsheet>br:first-child,
+.derpy_suj_rpgsheet>a[href*="rpgsheet"],
+.derpy_suj_rpgsheet>a[href*="rpgsheet"]+br,
+.derpy_quickreply+.h3,
+.derpy_quickreply+.h3+br,
+.derpy_suj_sond_fermer a img,
+.derpy_suj_post:not(:has(.derpy_suj_nom a)) .derpy_suj_profil_champs,
+.derpy_suj_post:not(:has(.derpy_suj_nom a)) .derpy_suj_profil_contact,
+.derpy_suj_post:not(:has(.derpy_suj_nom a)) .derpy_suj_profil_statut,
+.derpy_suj_signature .derpy_suj_content > br:first-child,
+.derpy_suj_signature .derpy_suj_content > br:first-child + br {
+    display: none;
+}
+
+.derpy_sujs_bloc {
+    padding: 15px;
+    background: var(--derpy_fond2);
+    border-radius: 20px;
+    --derpy_coulgroupe: var(--derpy_acct2);
+}
+
+.derpy_suj_cadre {
+    margin: 0 0 15px;
+    background: var(--derpy_coulgroupe);
+    border-radius: 10px;
+    padding: 1px;
+}
+
+.derpy_suj_cadre:last-child {
+    margin: 0;
+}
+
+.derpy_suj_fond {
+    background: var(--derpy_fond);
+    border-radius: 9px;
+    padding: 25px;
+}
+
+.derpy_suj_post {
+    display: grid;
+    grid-template-columns: 270px 1fr;
+}
+
+.derpy_suj_sond_fermer {
+    margin: 0 0 14px;
+    text-align: right;
+}
+
+.derpy_suj_sond_fermer a {
+    color: var(--derpy_txt);
+}
+
+.derpy_suj_sond_fermer a::before {
+    content: 'Clore le sondage';
+}
+.poll-bar-bloc {
+    height: 10px;
+    border: 1px solid var(--derpy_acct);
+    width: 100px;
+    margin: 6px 0 0;
+}
+.poll-bar-bar {
+    background: var(--derpy_coul3);
+    height: 100%;
+}
+.derpy_suj_sond_voters {
+    font-size: .8rem;
+}
+.derpy_suj_sond_voters i{
+    color:var(--derpy_coul2)
+}
+.votes-users-list {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+}
+.derpy_suj_sond_allvoters .poster > a {
+    width: 45px;
+    height: 45px;
+    display: block;
+    background: var(--poster-avatar);
+    background-size: cover;
+    background-position: center;
+    border-radius: 100%;
+    margin: 3px;
+}
+.poster-more {
+    position: relative;
+    display: flex;
+    justify-content: center;
+}
+.poster-more-list {
+    position: absolute;
+    width: 130px;
+    background: var(--derpy_fond2);
+    border: 1px solid var(--derpy_acct);
+    border-radius: 6px;
+    padding: 5px 15px;
+    font-size: .8rem;
+    top: 100%;
+    display:none;
+}
+.poster-more:hover > .poster-more-list {
+    display: block;
+}
+.poster-more-list a{
+    color: var(--derpy_txt);
+}
+.poster-more > span {
+    width: 30px;
+    height: 30px;
+    align-content: center;
+    text-align: center;
+    background: var(--derpy_acct);
+    font-size: .9rem;
+    border-radius: 100%;
+    font-weight: 700;
+    margin: 3px 10px 3px 3px;
+    cursor: pointer;
+}
+.derpy_suj_header {
+    grid-column: 1/3;
+    margin: 0 0 20px;
+    display: flex;
+    justify-content: end;
+    background: var(--derpy_coulgroupe);
+    border-radius: 15px;
+    height: 125px;
+    overflow: hidden;
+}
+
+.derpy_suj_nomrang {
+    flex-grow: 1;
+    padding: 15px 35px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 200px;
+}
+
+.derpy_suj_nom {
+    font-size: 3rem;
+    font-family: var(--derpy_font_titres);
+    font-weight: 700;
+    line-height: 1;
+    color: var(--derpy_fond2);
+}
+
+.derpy_suj_nom span[style] strong, 
+.derpy_suj_nom a span[style] strong, 
+.derpy_suj_rang {
+    color: var(--derpy_fond2);
+}
+
+.derpy_suj_nom strong, .derpy_suj_nom a strong{
+    font-weight:700;
+}
+
+.derpy_suj_rang {
+    font-size: 1.3rem;
+    font-weight: 200;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.derpy_suj_rangimg {
+    flex-shrink: 0;
+    align-content: center;
+}
+
+.derpy_suj_illu {
+    flex-shrink: 0;
+    width: 335px;
+    position: relative;
+    margin: -1px -1px -1px 0;
+}
+
+.derpy_suj_illu::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--derpy_coulgroupe);
+    mix-blend-mode: multiply;
+    opacity: .5;
+    z-index: 1;
+    -webkit-mask-image: linear-gradient(116deg, transparent 54px, black 55px);
+    mask-image: linear-gradient(116deg, transparent 54px, black 55px);
+}
+
+.derpy_suj_illufond {
+    -webkit-mask-image: linear-gradient(116deg, transparent 54px, black 55px);
+    mask-image: linear-gradient(116deg, transparent 54px, black 55px);
+    height: 100%;
+    margin: 0 0 0 35px;
+    z-index: 2;
+    position: relative;
+    background: var(--derpy_imggroupe);
+    background-size: cover;
+}
+
+.derpy_suj_illuimg:has(img[alt="Illustration"]) {
+    display: block;
+    height: 100%;
+}
+
+.derpy_suj_illuimg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.derpy_suj_profil {
+    margin: 0 20px 0 0;
+}
+
+.derpy_profil_sticky,
+.derpy_reput_sticky {
+    top: 80px;
+    position: sticky;
+}
+
+.derpy_suj_avatar {
+    border: 1px solid var(--derpy_acct);
+    border-radius: 15px;
+    padding: 25px;
+    margin: 0 0 20px 0;
+}
+
+.derpy_suj_avatar img {
+    border-radius: 8px;
+    width: 100%;
+}
+
+.derpy_suj_profil_nomstatut {
+    background: var(--derpy_coulgroupe);
+    border-radius: 7px;
+    font-family: var(--derpy_font_titres);
+    text-transform: uppercase;
+    color: var(--derpy_fond2);
+    font-size: 1.4rem;
+    line-height: 1;
+    padding: 4px 16px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    margin: 0 0 5px;
+}
+
+.derpy_suj_profil_nom {
+    margin: 0 10px 0 0;
+}
+
+.derpy_suj_profil_nom strong,
+.derpy_suj_profil_nom a strong,
+.derpy_suj_profil_nom span[class^="group-"][style^="color:#"] > strong {
+    color: var(--derpy_fond2);
+    font-weight: 400;
+}
+
+.derpy_hl {
+    opacity: .5;
+}
+
+.online .derpy_el {
+    font-weight: 700;
+    display: block;
+}
+
+.derpy_suj_profil_champs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-content: start;
+}
+
+.derpy_suj_prof_contents {
+    width: 100%;
+    overflow: hidden;
+    border-radius: 15px;
+    display: flex;
+    margin: 5px 0 0;
+}
+
+.derpy_suj_prof_content {
+    background: var(--derpy_fond2);
+    padding: 15px;
+    width: 100%;
+    flex-shrink: 0;
+    transition: var(--derpy_transi);
+    font-size: .9rem;
+    min-height: 205px;
+}
+
+.derpy_suj_prof_rpg:checked~.derpy_suj_prof_contents .derpy_suj_prof_content_infos {
+    margin: 0 0 0 -100%;
+}
+
+.derpy_suj_prof_rec:checked~.derpy_suj_prof_contents .derpy_suj_prof_content_infos {
+    margin: 0 0 0 -200%;
+}
+
+.derpy_suj_profil_champs input {
+    background: var(--derpy_acct);
+    border: 0;
+    height: 12px;
+    width: 12px;
+    margin: 3px;
+}
+
+.derpy_suj_profil_champs input:checked {
+    background: var(--derpy_coulgroupe);
+}
+
+.derpy_suj_profil_champs input:checked::before {
+    content: unset;
+}
+
+.derpy_suj_prof_chp {
+    margin: 5px 0;
+}
+
+.derpy_suj_prof_chp .label,
+.derpy_suj_prof_content_rpg .gen:not([id]) {
+    color: var(--derpy_coulgroupe);
+    font-weight: 800;
+}
+
+.derpy_suj_prof_content_titre {
+    font-weight: 300;
+    font-size: 1.3rem;
+    display: flex;
+    align-items: center;
+}
+
+.derpy_suj_prof_content_titre::after {
+    content: '';
+    height: 1px;
+    background: var(--derpy_acct);
+    flex-grow: 1;
+    margin: 0 0 0 10px;
+}
+
+.derpy_suj_prof_content_rec,
+.derpy_suj_prof_content_rpg {
+    position: relative;
+}
+
+.derpy_suj_prof_content_rec>div,
+.derpy_suj_prof_content_rpg>div {
+    position: absolute;
+    inset: 8px 15px 15px;
+    display: flex;
+    flex-direction: column;
+}
+
+.derpy_suj_rpgsheet {
+    height: 56px;
+    flex-grow: 1;
+    overflow: auto;
+}
+
+.derpy_suj_profil_contact {
+    display: flex;
+    margin: 9px -3px -3px;
+    flex-wrap: wrap;
+}
+
+.derpy_suj_profil_contact a {
+    text-transform: uppercase;
+    font-family: var(--derpy_font_titres);
+    font-weight: 400;
+    border: 1px solid var(--derpy_coulgroupe);
+    color: var(--derpy_coulgroupe);
+    padding: 2px 12px;
+    border-radius: 7px;
+    font-size: 1.3rem;
+    line-height: 1;
+    margin: 3px;
+    flex-grow: 1;
+    text-align: center;
+}
+
+.derpy_suj_profil_contact .profile-icon::before {
+    content: 'MP';
+}
+
+.derpy_suj_profil_contact a:has(img[src*="www.png"])::before {
+    content: 'Fiche';
+}
+
+.derpy_suj_profil_contact a:has(img[src*="empty.gif"])::before {
+    content: 'Relations';
+}
+
+.derpy_suj_texte {
+    display: flex;
+    flex-direction: column;
+}
+
+.derpy_suj_infos {
+    flex-wrap: wrap;
+    display: flex;
+    margin: 0 0 15px;
+    align-items: center;
+}
+
+.derpy_suj_id {
+    font-size: 2rem;
+    line-height: 1;
+    color: var(--derpy_coul1);
+    background-color: var(--derpy_coul1);
+    background-image: var(--derpy_deg);
+    background-size: 100%;
+    -webkit-background-clip: text;
+    -moz-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    -moz-text-fill-color: transparent;
+}
+
+.derpy_suj_hr {
+    height: 1px;
+    margin: 0 12px;
+    width: 50px;
+    background: var(--derpy_acct);
+    flex-shrink: 0;
+}
+
+.derpy_suj_date {
+    flex-grow: 1;
+    font-size: 1.5rem;
+    font-family: var(--derpy_font_titres);
+    text-transform: uppercase;
+    line-height: 1;
+    color: var(--derpy_coulgroupe);
+    font-weight: 600;
+    margin: 8px 0;
+}
+
+.derpy_suj_date strong {
+    color: var(--derpy_txt);
+    font-weight: 400;
+}
+
+.derpy_suj_icon {
+    margin: 0 0 0 8px;
+}
+
+.derpy_suj_outils {
+    display: flex;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.derpy-outil {
+    margin: 0 7px;
+}
+
+.derpy-outil a {
+    color: var(--derpy_txt);
+    text-transform: lowercase;
+    font-weight: 900;
+}
+.derpy_suj_postbloc {
+    flex-grow: 1;
+    padding: 20px 0 20px 20px;
+}
+.derpy_suj_postbloc:has(.derpy_reput_sticky:empty){
+    padding:20px;
+}
+
+.derpy_suj_reput {
+    width: 65px;
+    flex-shrink: 0;
+    margin: 0 0 0 15px;
+    padding: 0 9px;
+    border-left: 1px solid var(--derpy_acct);
+}
+
+.derpy_suj_votes {
+    margin: 0 0 12px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.derpy_suj_votes a {
+    width: 30px;
+    height: 30px;
+    border: 1px solid var(--derpy_acct);
+    margin: 0 0 6px 0;
+    border-radius: 100%;
+    font-size: 2rem;
+    line-height: 30px;
+}
+
+.derpy_suj_likes button {
+    background: unset;
+    border: 1px solid var(--derpy_acct);
+    border-radius: 100%;
+    height: 46px;
+    width: 46px;
+    margin: 0 0 9px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.derpy_suj_likes button.fa_disliked, 
+.derpy_suj_likes button.fa_liked {
+  border-width: 3px;
+}
+.derpy_suj_likes button>span {
+    display: none;
+}
+
+.derpy_suj_likes button>span.rep-nb {
+    display: block;
+    margin: 0 0 0 3px;
+    flex-shrink: 0;
+}
+
+.derpy_suj_votes a:first-child,
+.derpy_suj_likes button:first-child i {
+    color: var(--derpy_coul3);
+}
+
+.derpy_suj_votes a:last-child,
+.derpy_suj_likes button:last-child i {
+    color: var(--derpy_coul2);
+}
+
+.derpy_suj_votes_liste {
+    background: var(--derpy_fond2);
+    margin: 9px 0 0 0;
+    border-radius: 20px;
+    padding: 5px 20px;
+    font-size: .85rem;
+}
+
+.derpy_suj_votes_liste p {
+    margin: 0;
+}
+
+.derpy_suj_votes_liste a,
+.derpy_trafic a {
+    color: var(--derpy_txt);
+}
+
+.vote-bar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.vote-bar-desc {
+    margin: 0 9px 0 0;
+}
+
+.vote-bars {
+    width: 52px;
+    border: 1px solid var(--derpy_acct);
+    height: 15px;
+    border-radius: 3px;
+    display: flex;
+    overflow: hidden;
+}
+
+.vote-bar-plus {
+    background: var(--derpy_coul3);
+}
+
+.vote-bar-minus {
+    background: var(--derpy_coul2);
+}
+.derpy_suj_signature {
+    background: var(--derpy_fond2);
+    margin: 9px 0 0;
+    border-radius: 20px;
+    padding: 20px;
+}
+.derpy_suj_signature .derpy_suj_content {
+    margin: 0 auto;
+}
+.derpy_similaires i,
+.derpy_modo i {
+    color: var(--derpy_coul3);
+}
+
+.derpy_trafic {
+    padding: 0 0 0 12px;
+    margin: 0;
+}
+
+.derpy_quickreply {
+    margin: 0 0 9px 0;
+}
+
+.derpy_quickreply i {
+    color: var(--derpy_coul2);
+}
+
+#quick_reply .button2[value="Envoyer"] {
+    background: var(--derpy_deg);
+    color: var(--derpy_fond2);
+    font-weight: 500;
+}
+
+.derpy_modotools {
+    display: flex;
+    margin: 9px 0 0;
+}
+
+.derpy_modotools a {
+    padding: 7px;
+    background: var(--derpy_fond2);
+    border-radius: 9px;
+}
+
+@media(min-width:850px) and (max-width:1040px) {
+    .derpy_suj_post {
+        grid-template-columns: 200px 1fr;
+    }
+
+    .derpy_suj_avatar {
+        padding: 15px;
+    }
+}
+
+@media(max-width:850px) {
+    .derpy_suj_post {
+        display: block;
+    }
+
+    .derpy_suj_profil {
+        margin: 0 0 20px;
+    }
+
+    .derpy_profil_sticky {
+        display: flex;
+    }
+
+    .derpy_suj_avatar {
+        margin: 0 20px 0 0;
+        align-self: start;
+    }
+
+    .derpy_suj_profil_infos {
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .derpy_suj_profil_champs {
+        flex-grow: 1;
+    }
+
+    .derpy_suj_header {
+        flex-wrap: wrap;
+        height: unset;
+        background: unset;
+        border-radius: 0;
+    }
+
+    .derpy_suj_nomrang {
+        background: var(--derpy_coulgroupe);
+        border-radius: 15px 0 0 15px;
+    }
+
+    .derpy_suj_rangimg {
+        flex-shrink: 0;
+        min-width: 15px;
+        background: var(--derpy_coulgroupe);
+        border-radius: 0 15px 15px 0;
+    }
+
+    .derpy_suj_illu {
+        width: 100%;
+        margin: 20px 0 0;
+    }
+
+    .derpy_suj_illu::before {
+        content: unset;
+    }
+
+    .derpy_suj_illufond {
+        mask-image: unset;
+        margin: 0 0 0 auto;
+        width: 335px;
+        height: 125px;
+        border-radius: 15px;
+        overflow: hidden;
+    }
+}
+
+@media(min-width:545px) and (max-width:675px) {
+    .derpy_suj_avatar {
+        padding: 15px;
+    }
+}
+
+@media(max-width:545px) {
+    .derpy_suj_illufond {
+        width: 100%;
+        height: unset;
+        aspect-ratio: 335 / 125;
+    }
+
+    .derpy_profil_sticky {
+        flex-direction: column;
+    }
+
+    .derpy_suj_avatar {
+        margin: 0 0 20px 0;
+        align-self: center;
+    }
+
+    .derpy_suj_postbloc {
+        flex-direction: column;
+        padding: 20px;
+    }
+
+    .derpy_suj_reput {
+        width: unset;
+        margin: 15px 0 0;
+        padding: 9px 0 0;
+        border-left: 0;
+        border-top: 1px solid var(--derpy_acct);
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .derpy_suj_votes {
+        margin: 0 12px 0 0;
+        flex-direction: row;
+    }
+
+    .derpy_suj_likes {
+        display: flex;
+    }
+
+    .derpy_suj_votes a,
+    .derpy_suj_likes button {
+        margin: 0 7px 0 0;
+    }
+}
+
+/*-Popup des likes pour les invités-*/
+#like_popup {
+    background: var(--derpy_fond);
+    position: fixed;
+    padding: 25px;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: calc(100% - 80px);
+    max-width: 625px;
+    left: 50%;
+    border-radius: 15px;
+    border: 1px solid var(--derpy_acct);
+    box-shadow: 0 0 70px var(--derpy_shadow);
+    display: none;
+}
+
+#like_popup_buttons {
+    margin: 15px 0 0;
+}
+
+#like_popup_buttons .button1 {
+    margin: 0 12px 0 0;
+}
+
+/*-Pubs dans les sujets pour les invités-*/
+.post--0 {
+    display: block;
+}
+
+.post--0 .derpy_suj_header,
+.post--0 .derpy_suj_profil,
+.post--0 .derpy_suj_infos,
+.post--0 .derpy_suj_reput {
+    display: none;
+}
+
+.post--0 .derpy_suj_postbloc {
+    padding: 20px;
+}
+.derpy_suj_hid_message + .derpy_suj_hid_bloc {
+    margin: 20px 0 0;
+}
+</style>
+<script type="text/javascript">
+var hiddenMsgLabel = { visible:'{JS_HIDE_HIDDEN_MESSAGE}', hidden:'{JS_SHOW_HIDDEN_MESSAGE}' };
+showHiddenMessage = function(id) {
+    try {
+        var regId = parseInt(id, 10);
+        if( isNaN(regId) ) { regId = 0; }
+
+        if( regId > 0) {
+            $('.derpy_suj_hid_bloc:has(.post--' + id + ')').toggle(0, function() {
+				if( $(this).is(":visible") ) {
+					$('#hidden-title--' + id).html(hiddenMsgLabel.visible);
+				} else {
+					$('#hidden-title--' + id).html(hiddenMsgLabel.hidden);
+				}
+			});
+        }
+    } catch(e) { }
+
+	return false;
+};
+</script>
+
+<!-- BEGIN switch_push_direct_send -->
+<div id="push-answer" class="jqmWindow"></div>
+<script src="{JQUERY_DIR}jqmodal/jqmodal.js" type="text/javascript"></script>
+<script type="text/javascript">
+	$(document).ready(function() {
+		$('#push-answer').jqm({toTop: true});
+
+		$('#push-bell').click(function () {
+			return sendWebPush({TOPIC_ID});
+		});
+		function sendWebPush(tId){
+			$.get("/ajax_push.php?topicID=" + tId ).done(showPushAnswer);
+		}
+
+		function showPushAnswer(data) {
+			$('#push-answer').html(data).jqmShow();
+			$('.jqmOverlay').bgiframe();
+			$('#push-answer').bgiframe();
+		}
+	});
+	//]]>
+</script>
+<!-- END switch_push_direct_send -->
+
+<h1 class="page-title derpy_titresuj">
+	<div class="derpy_titrelien"><a href="{TOPIC_URL}">{TOPIC_TITLE}</a></div>
+	<!-- BEGIN switch_push_direct_send --><i class="fa-solid fa-bell" id="push-bell" title="{switch_push_direct_send.L_PUSH_SEND}"></i><!-- END switch_push_direct_send -->
+    <!-- BEGIN switch_user_logged_in -->               
+	<a href="{U_FAVOURITE_JS_PLUS_MENU}" title="Sujet favori">
+		<i class="fa-solid fa-star"></i><span class="derpy_titresuj_fav">Sujet favori</span>
+	</a>
+    <!-- END switch_user_logged_in -->
+</h1>
+<div class="derpy_sujs_outils">
+    <!-- BEGIN topicpagination -->
+		<div class="pagination">
+			{PAGINATION}
+		</div>
+	<!-- END topicpagination -->
+    <div class="derpy_sujs_boutons">
+		<!-- BEGIN switch_user_authpost -->
+			<a href="{U_POST_NEW_TOPIC}" rel="nofollow" {S_POST_NEW_TOPIC} title="{T_POST_NEW_TOPIC}" class="derpy_sujs_btn_new">
+                <span class="derpy_sujs_new">Nouveau</span>
+                <span class="derpy_sujs_lock">Verrouillé</span>
+            </a>
+		<!-- END switch_user_authpost -->
+		<!-- BEGIN switch_user_authreply -->
+			<a href="{U_POST_REPLY_TOPIC}" {S_POST_REPLY_TOPIC} title="{T_POST_REPLY_TOPIC}" class="derpy_sujs_btn_rep">
+                <span class="derpy_sujs_rep">Répondre</span>
+                <span class="derpy_sujs_lock">Verrouillé</span>
+            </a>
+		<!-- END switch_user_authreply -->
+		<!-- BEGIN switch_user_authnoreply -->
+			<a href="{U_LOGIN_REPLY_TOPIC}" title="{T_LOGIN_REPLY_TOPIC}" class="derpy_sujs_login">
+				Connexion
+			</a>
+		<!-- END switch_user_authnoreply -->
+	</div>
+</div>
+
+{POLL_DISPLAY}
+
+<div class="derpy_sujs_bloc">
+<!-- BEGIN postrow -->
+    <div class="derpy_suj_cadre">
+        <div class="derpy_suj_fond">
+        <!-- BEGIN hidden -->
+            <div class="derpy_post-hidden">
+                <div class="derpy_suj_hid_message">{postrow.hidden.MESSAGE}</div>
+                <div class="derpy_suj_hid_bloc" style="display: none;">
+        <!-- END hidden -->
+
+                    <!-- BEGIN displayed -->
+                    <div id="p{postrow.displayed.U_POST_ID}" class="derpy_suj_post {postrow.displayed.ONLINE_IMG_NEW} post--{postrow.displayed.U_POST_ID}"{postrow.displayed.THANK_BGCOLOR}>
+                        <div style="position: relative; top: -95px; width: 1px;" id="{postrow.displayed.U_POST_ID}"></div>
+                        <div class="derpy_suj_header">
+                            <div class="derpy_suj_nomrang">
+                                <div class="derpy_suj_nom">{postrow.displayed.POSTER_NAME}</div>
+                                <div class="derpy_suj_rang">{postrow.displayed.POSTER_RANK_NEW}</div>
+                            </div>
+                            <div class="derpy_suj_rangimg">
+                                {postrow.displayed.RANK_IMAGE}
+                            </div>
+                            <div class="derpy_suj_illu">
+                                <div class="derpy_suj_illufond">
+                                    <!-- BEGIN profile_field -->
+                                    <div class="derpy_suj_illuimg">
+                                        {postrow.displayed.profile_field.LABEL}                                    
+                                        {postrow.displayed.profile_field.CONTENT}
+                                    </div>
+                                    <!-- END profile_field -->
+                                </div>
+                            </div>
+                        </div>
+                        <div class="derpy_suj_profil" data-id="{postrow.displayed.POSTER_ID}">
+                          <div class="derpy_profil_sticky">
+                            <div class="derpy_suj_avatar">
+                                {postrow.displayed.POSTER_AVATAR}
+                            </div>
+                            <div class="derpy_suj_profil_infos">
+                                <div class="derpy_suj_profil_nomstatut">
+                                    <div class="derpy_suj_profil_nom">{postrow.displayed.POSTER_NAME}</div>
+                                    <div class="derpy_suj_profil_statut derpy_hl">Hors ligne</div>
+                                    <div class="derpy_suj_profil_statut derpy_el">En ligne</div>
+                                </div>
+                                <div class="derpy_suj_profil_champs">
+
+                                    <input type="radio" name="tab{postrow.U_POST_ID}" id="derpy_suj_prof_infos{postrow.U_POST_ID}" class="derpy_suj_prof_infos" checked>
+                                    <label for="derpy_suj_prof_infos{postrow.U_POST_ID}"><span>Profil</span></label>
+                                    <input type="radio" name="tab{postrow.U_POST_ID}" id="derpy_suj_prof_rpg{postrow.U_POST_ID}" class="derpy_suj_prof_rpg">
+                                    <label for="derpy_suj_prof_rpg{postrow.U_POST_ID}"><span>Feuille personnage</span></label>
+                                    <input type="radio" name="tab{postrow.U_POST_ID}" id="derpy_suj_prof_rec{postrow.U_POST_ID}" class="derpy_suj_prof_rec">
+                                    <label for="derpy_suj_prof_rec{postrow.U_POST_ID}"><span>Récompenses</span></label>
+
+                                    <div class="derpy_suj_prof_contents">
+                                        <div class="derpy_suj_prof_content derpy_suj_prof_content_infos">
+                                            <!-- BEGIN profile_field -->
+                                            <div class="derpy_suj_prof_chp">
+                                                {postrow.displayed.profile_field.LABEL}
+                                                <span>{postrow.displayed.profile_field.CONTENT}</span>
+                                            </div>
+                                            <!-- END profile_field -->
+                                        </div>
+                                        <div class="derpy_suj_prof_content derpy_suj_prof_content_rpg">
+                                            <div>
+                                                <div class="derpy_suj_prof_content_titre">Feuille perso</div>
+                                                <div class="derpy_suj_rpgsheet">{postrow.displayed.POSTER_RPG}</div>
+                                            </div>
+                                        </div>
+                                        <div class="derpy_suj_prof_content derpy_suj_prof_content_rec">
+                                            <div>
+                                                <div class="derpy_suj_prof_content_titre">Récompenses</div>
+                                                <div class="dd_award">
+                                                    {postrow.displayed.AWARDS}
+                                                </div>
+                                                <div class="award_more"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <div class="derpy_suj_profil_contact">
+                                    {postrow.displayed.PM_IMG}
+                                    <!-- BEGIN contact_field -->
+                                    {postrow.displayed.contact_field.CONTENT}
+                                    <!-- END contact_field -->
+                                </div>
+                            </div>
+                                  </div>
+                        </div>
+                        <div class="derpy_suj_texte">
+                            <div class="derpy_suj_infos">
+                                <a class="derpy_suj_id" href="#{postrow.displayed.U_POST_ID}"><i class="fa-solid fa-hashtag"></i></a>
+                                <div class="derpy_suj_hr"></div>
+                                <div class="derpy_suj_date">
+                                    Posté <strong>{postrow.displayed.POST_DATE_NEW}</strong>
+                                    <span class="derpy_suj_icon">{postrow.displayed.ICON}</span>
+                                </div>
+                                <ul class="derpy_suj_outils">
+                                    <li class="derpy-outil derpy-thank">
+                                        <a href="{postrow.displayed.THANK_URL}">
+                                            Merci
+                                        </a>
+                                    </li>
+                                    <li class="derpy-outil derpy-quote">
+                                        <a href="{postrow.displayed.QUOTE_URL}">
+                                            Citer
+                                        </a>
+                                    </li>
+                                    <li class="derpy-outil derpy-edit">
+                                        <a href="{postrow.displayed.EDIT_URL}">
+                                            Éditer
+                                        </a>
+                                    </li>
+                                    <li class="derpy-outil derpy-delete">
+                                        <a href="{postrow.displayed.DELETE_URL}">
+                                            Supprimer
+                                        </a>
+                                    </li>
+                                    <li class="derpy-outil derpy-ip">
+                                        <a href="{postrow.displayed.IP_URL}">
+                                            IP
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="derpy_suj_postbloc">
+                                <div class="derpy_suj_postbody">
+                                    <div class="derpy_suj_content">{postrow.displayed.MESSAGE}</div>
+                                </div>
+                                <div class="derpy_suj_reput">
+                                  <div class="derpy_reput_sticky">
+                                    <!-- BEGIN switch_vote_active -->
+                                    <div class="derpy_suj_votes">
+                                        <!-- BEGIN switch_vote -->
+                                            <a href="{postrow.displayed.switch_vote_active.switch_vote.U_VOTE_PLUS}">+</a>
+                                        <!-- END switch_vote -->
+
+                                        <!-- BEGIN switch_vote -->
+                                            <a href="{postrow.displayed.switch_vote_active.switch_vote.U_VOTE_MINUS}">-</a>
+                                        <!-- END switch_vote -->
+                                    </div>
+                                    <!-- END switch_vote_active -->
+                                    
+                                    <!-- BEGIN switch_likes_active -->
+                                    <div class="derpy_suj_likes">
+                                        <button class="rep-button {postrow.displayed.switch_likes_active.C_VOTE_LIKE}"  data-href="{postrow.displayed.switch_likes_active.U_VOTE_LIKE}" data-href-rm="{postrow.displayed.switch_likes_active.U_VOTE_RM_LIKE}">
+                                            <i class="fa-solid fa-heart"></i>
+                                            <span>{postrow.displayed.switch_likes_active.L_LIKE}</span>{postrow.displayed.switch_likes_active.COUNT_VOTE_LIKE}
+                                        </button>
+                                        <!-- BEGIN switch_dislike_button -->
+                                        <button class="rep-button {postrow.displayed.switch_likes_active.switch_dislike_button.C_VOTE_DISLIKE}" data-href="{postrow.displayed.switch_likes_active.switch_dislike_button.U_VOTE_DISLIKE}" data-href-rm="{postrow.displayed.switch_likes_active.switch_dislike_button.U_VOTE_RM_LIKE}">
+                                            <i class="fa-solid fa-heart-crack"></i>
+                                            <span>{postrow.displayed.switch_likes_active.switch_dislike_button.L_DISLIKE}</span>{postrow.displayed.switch_likes_active.switch_dislike_button.COUNT_VOTE_DISLIKE}
+                                        </button>
+                                        <!-- END switch_dislike_button -->
+                                    </div>
+                                    <!-- END switch_likes_active -->
+                                  </div>
+                                </div>
+                            </div>
+                            <!-- BEGIN switch_vote_active -->
+                            <div class="derpy_suj_votes_liste">
+                                <!-- BEGIN switch_bar -->
+                                <div class="vote-bar">
+                                    <div class="vote-bar-desc">
+                                        {postrow.displayed.switch_vote_active.L_VOTE_TITLE}
+                                    </div>
+
+                                    <div class="vote-bars">
+                                    <!-- BEGIN switch_vote_plus -->
+                                        <div class="vote-bar-plus" style="width:{postrow.displayed.switch_vote_active.switch_bar.switch_vote_plus.HEIGHT_PLUS}px;"></div>
+                                    <!-- END switch_vote_plus -->
+
+                                    <!-- BEGIN switch_vote_minus -->
+                                        <div class="vote-bar-minus" style="width:{postrow.displayed.switch_vote_active.switch_bar.switch_vote_minus.HEIGHT_MINUS}px;"></div>
+                                    <!-- END switch_vote_minus -->
+                                    </div>
+                                </div>
+                                <!-- END switch_bar -->
+
+                                <!-- BEGIN switch_no_bar -->
+                                <!-- END switch_no_bar -->
+                            </div>
+                            <!-- END switch_vote_active -->
+                            <!-- BEGIN switch_likes_active -->
+                            <div class="derpy_suj_votes_liste">
+                                <!-- BEGIN switch_like_list -->
+                                {postrow.displayed.switch_likes_active.switch_like_list.D_LIKE_LIST}
+                                <!-- END switch_like_list -->
+                                <!-- BEGIN switch_dislike_list -->
+                                {postrow.displayed.switch_likes_active.switch_dislike_list.D_DISLIKE_LIST}
+                                <!-- END switch_dislike_list -->
+                            </div>
+                            <!-- END switch_likes_active -->
+                            
+                            <!-- BEGIN switch_signature -->
+                            <div class="derpy_suj_signature" id="sig{postrow.displayed.U_POST_ID}">
+                                <div class="derpy_suj_content">
+                                    {postrow.displayed.SIGNATURE_NEW}
+                                </div>
+                            </div>
+                            <!-- END switch_signature -->
+                        </div>
+
+                    </div>
+                    <!-- END displayed -->
+
+        <!-- BEGIN hidden -->
+                </div>
+            </div>
+        <!-- END hidden -->
+        </div>
+    </div>
+<!-- END postrow -->
+</div>
+
+<div class="derpy_sujs_outils">
+    <!-- BEGIN topicpagination -->
+		<div class="pagination">
+			{PAGINATION}
+		</div>
+	<!-- END topicpagination -->
+    <div class="derpy_sujs_boutons">
+		<!-- BEGIN switch_user_authpost -->
+			<a href="{U_POST_NEW_TOPIC}" rel="nofollow" {S_POST_NEW_TOPIC} title="{T_POST_NEW_TOPIC}" class="derpy_sujs_btn_new">
+                <span class="derpy_sujs_new">Nouveau</span>
+                <span class="derpy_sujs_lock">Verrouillé</span>
+            </a>
+		<!-- END switch_user_authpost -->
+		<!-- BEGIN switch_user_authreply -->
+			<a href="{U_POST_REPLY_TOPIC}" {S_POST_REPLY_TOPIC} title="{T_POST_REPLY_TOPIC}" class="derpy_sujs_btn_rep">
+                <span class="derpy_sujs_rep">Répondre</span>
+                <span class="derpy_sujs_lock">Verrouillé</span>
+            </a>
+		<!-- END switch_user_authreply -->
+		<!-- BEGIN switch_user_authnoreply -->
+			<a href="{U_LOGIN_REPLY_TOPIC}" title="{T_LOGIN_REPLY_TOPIC}" class="derpy_sujs_login">
+				Connexion
+			</a>
+		<!-- END switch_user_authnoreply -->
+	</div>
+</div>
+<!-- BEGIN switch_user_logged_in -->
+<div class="derpy_suj_watch">
+	<!-- BEGIN watchtopic -->
+		{S_WATCH_TOPIC}
+	<!-- END watchtopic -->
+</div>
+<!-- END switch_user_logged_in -->
+
+<!-- BEGIN promot_trafic -->
+<div class="derpy_titrepaqeel derpy_similaires">Sujets <strong>similaires</strong> <i class="fa-solid fa-arrow-down"></i></div>
+<div class="panel">
+    <div class="inner">
+        <fieldset>
+            <ul class="derpy_trafic">
+                <!-- BEGIN link -->
+                    <li>
+                        <a href="{promot_trafic.link.U_HREF}" title="{promot_trafic.link.TITLE}">
+                            {promot_trafic.link.TITLE}
+                        </a>
+                    </li>
+                <!-- END link -->
+            </ul>
+        </fieldset>
+    </div>
+</div>
+<!-- END promot_trafic -->
+
+<!-- BEGIN switch_forum_rules -->
+<div class="derpy_titrepaqeel derpy_regles"><strong>Règles</strong> de la section <i class="fa-solid fa-arrow-down"></i></div>
+<div class="panel">
+    <div class="inner derpy_rules">
+        <fieldset>
+            <!-- BEGIN switch_forum_rule_image -->
+                <img src="{RULE_IMG_URL}" class="derpy_rules_img"/>
+            <!-- END switch_forum_rule_image -->
+            <div class="derpy_rules_text">{RULE_MSG}</div>
+        </fieldset>
+</div>
+<!-- END switch_forum_rules -->
+<!-- BEGIN switch_user_logged_out -->
+  <style>
+    .derpy_quickreply{display:none;}
+  </style>
+<!-- END switch_user_logged_out -->
+<!-- BEGIN switch_user_logged_in -->
+<a name="quickreply"></a>
+<div class="derpy_titrepaqeel derpy_quickreply"><strong>Réponse</strong> rapide <i class="fa-solid fa-arrow-down"></i></div>
+{QUICK_REPLY_FORM}
+<!-- END switch_user_logged_in -->
+
+<!-- BEGIN show_permissions -->
+<div class="derpy_titrepaqeel derpy_perms"><strong>Permissions</strong> de ce forum <i class="fa-solid fa-arrow-down"></i></div>
+<div class="panel">
+    <div class="inner">
+        <fieldset>
+		    {S_AUTH_LIST}
+        </fieldset>
+	</div>
+</div>
+<!-- END show_permissions -->
+
+<!-- BEGIN viewtopic_bottom -->
+<div class="derpy_titrepaqeel derpy_modo"><strong>Modération</strong> de ce sujet <i class="fa-solid fa-arrow-down"></i></div>
+<div class="panel">
+    <div class="inner">
+        <fieldset>
+            <form method="get" action="{S_FORM_MOD_ACTION}">
+                <input type="hidden" name="t" value="{TOPIC_ID}" />
+                <!-- <input type="hidden" name="sid" value="{S_SID}" /> -->
+                <input type="hidden" name="{SECURE_ID_NAME}" value="{SECURE_ID_VALUE}" />
+                <label>{L_MOD_TOOLS}:</label>
+                {S_SELECT_MOD}
+                <input class="button2" type="submit" value="{L_GO}" />
+            </form>
+            <div class="derpy_modotools">{S_TOPIC_ADMIN}</div>
+        </fieldset>
+    </div>
+</div>
+<!-- END viewtopic_bottom -->
+
+<!-- BEGIN switch_image_resize -->
+<script type="text/javascript">
+//<![CDATA[
+$(resize_images({ 'selector' : '.derpy_suj_postbody', 'max_width' : {switch_image_resize.IMG_RESIZE_WIDTH}, 'max_height' : {switch_image_resize.IMG_RESIZE_HEIGHT} }));
+//]]>
+</script>
+<!-- END switch_image_resize -->
+
+<link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/highlight.js/9.9.0/styles/github-gist.min.css">
+<script src="//cdnjs.cloudflare.com/ajax/libs/highlight.js/9.9.0/highlight.min.js"></script>
+<script src="//cdnjs.cloudflare.com/ajax/libs/highlight.js/9.9.0/languages/go.min.js"></script>
+<script>
+$(document).ready(function() {
+	$('pre, code').each(function(i, block) {
+		hljs.highlightBlock(block);
+	});
+});
+</script>
