@@ -1,0 +1,1186 @@
+{JAVASCRIPT}
+<style>
+    .derpy_pa_event:has(.derpy_event:empty),
+    .derpy_qeel_groupes_lgd {
+        display: none;
+    }
+
+    .derpy_qeel_stats_insc,
+    .derpy_qeel_stats_posts,
+    .derpy_qeel_nwuser,
+    .derpy_qeel_conow_over,
+    .derpy_qeel_cosrec_over,
+    .derpy_predefs_liste span,
+    .derpy_qeel_liens li span, 
+    .derpy_ts_liste span {
+        font-size: 0;
+        line-height: 0;
+    }
+
+    /*-Texte dégradé-*/
+    .derpy_pa_contexte>div>strong,
+    .derpy_prelien_groupe,
+    .derpy_event_link,
+    .derpy_qeel_stats_insc strong,
+    .derpy_qeel_nwuser a {
+        color: var(--derpy_coul1);
+        background-color: var(--derpy_coul1);
+        background-image: var(--derpy_deg);
+        background-size: 100%;
+        -webkit-background-clip: text;
+        -moz-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        -moz-text-fill-color: transparent;
+    }
+
+    /*-Images grandes tailles-*/
+    .derpy_predefs_liste img,
+    .derpy_pa_image>img,
+    .derpy_staff_un>img,
+    .derpy_predefs_liste img,
+    .derpy_event_img>img,
+    .derpy_qeel_img img,
+    .derpy_qeel_nwuser>img {
+        height: 100%;
+        width: 100%;
+        object-fit: cover;
+    }
+
+    /*-Overflows-*/
+    .derpy_pa_contexte>div,
+    .derpy_qeel_conow_over,
+    .derpy_qeel_cosrec_over>div {
+        overflow: auto;
+        padding: 0 9px;
+    }
+
+    /*-Page d'accueil-*/
+    .derpy_pa {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        grid-template-rows: min-content min-content min-content min-content 1fr min-content min-content min-content;
+    }
+
+    .derpy_pa_bienv {
+        grid-column: 1/4;
+        grid-row: 1;
+    }
+
+    .derpy_pa>h3 {
+        grid-row: 2;
+        grid-column: 1;
+        font-size: 1.5rem;
+        text-align: right;
+        margin: 0 9px 0 0;
+    }
+
+    .derpy_pa>h3 i {
+        vertical-align: 1px;
+        color: var(--derpy_coul1);
+    }
+
+    .derpy_pa_contexte {
+        grid-row: 2/5;
+        grid-column: 2;
+        margin: 0 9px 20px;
+        background: var(--derpy_deg);
+        border-radius: 20px;
+        padding: 1px;
+        max-height: 290px;
+    }
+
+    .derpy_pa_contexte>div {
+        background: var(--derpy_fond);
+        border-radius: 19px;
+        height: 100%;
+        border: 15px solid #0000;
+    }
+
+    .derpy_pa_contexte>div>strong {
+        font-family: var(--derpy_font_titres);
+        font-size: 1.3em;
+        font-weight: 700;
+    }
+
+    .derpy_pa_image {
+        grid-row: 5/8;
+        grid-column: 2;
+        margin: 0 9px 15px;
+    }
+
+    .derpy_pa_image>img {
+        border-radius: 20px;
+    }
+
+    .derpy_pa_recents {
+        grid-row: 3/7;
+        grid-column: 1;
+        margin: 12px 9px 12px 0;
+        background: var(--derpy_fond2);
+        border-radius: 20px;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .derpy_pa_recents>h3 {
+        margin: -12px 0 4px 0;
+    }
+
+    .derpy_pa_recents>h3>i {
+        color: var(--derpy_coul2);
+    }
+
+    .derpy_pa_recents .marquee,
+    .derpy_recent_liste {
+        flex-grow: 1;
+    }
+
+    .derpy_recent_liste {
+        height: 0;
+        overflow: auto;
+        padding: 0 9px 0 0;
+    }
+
+    .derpy_recent {
+        background: var(--derpy_deg);
+        border-radius: 9px;
+        padding: 1px;
+        margin: 0 0 9px 0;
+    }
+
+    .derpy_recent:last-child {
+        margin: 0;
+    }
+
+    .derpy_recent_inner {
+        background: var(--derpy_fond);
+        border-radius: 8px;
+        padding: 8px 12px 6px;
+        overflow: hidden;
+        position: relative;
+        z-index: 1;
+    }
+
+    .derpy_recent_inner::after {
+        content: '';
+        position: absolute;
+        top: -2px;
+        bottom: -2px;
+        width: 200px;
+        background: var(--derpy_acct);
+        transform: skew(-25deg, 0);
+        right: -150px;
+        z-index: -1;
+        opacity: .4;
+    }
+
+    .derpy_recent_title {
+        display: block;
+        line-height: 1.2;
+        margin: 0 0 3px 0;
+        color: var(--derpy_txt);
+        font-weight: 800;
+    }
+
+    .derpy_recent_author>i {
+        color: var(--derpy_acct2);
+        margin: 0 3px 0 0;
+    }
+
+    .derpy_recent_author {
+        font-size: .9rem;
+    }
+
+    .derpy_pa_staff {
+        grid-column: 1;
+        grid-row: 7/9;
+        margin: 0 9px 0 0;
+        display: flex;
+        flex-direction: column;
+        height: 180px;
+    }
+
+    .derpy_pa_staff>h3 i {
+        color: var(--derpy_coul3);
+    }
+
+    .derpy_staff_liste {
+        margin: 0 -5px -5px;
+        display: grid;
+        flex-grow: 1;
+        height: 0;
+        grid-template-columns: repeat(4, fit-content(100%));
+    }
+
+    .derpy_staff_un {
+        position: relative;
+        margin: 5px;
+        overflow: hidden;
+        border-radius: 9px;
+        min-width: 60px;
+    }
+
+    .derpy_staff_un>span {
+        position: absolute;
+        top: calc(100% - 30px);
+        left: 0;
+        right: 0;
+        background: color-mix(in srgb, var(--derpy_fond), transparent 75%);
+        transform: skew(0, -12deg);
+        height: calc(100% + 30px);
+        backdrop-filter: blur(4px);
+        display: flex;
+        flex-direction: column;
+        color: var(--derpy_blanc);
+        text-shadow: 1px 1px 2px var(--derpy_shadow);
+        padding: 7px 10px 15px;
+        text-align: right;
+        transition: var(--derpy_transi)
+    }
+
+    .derpy_staff_un:hover>span {
+        top: -15px;
+        padding-top: 30px;
+    }
+
+    .derpy_staff_un>span>strong,
+    .derpy_staff_un>span>i {
+        transform: skew(0, 12deg);
+        line-height: 1;
+    }
+
+    .derpy_staff_un>span>strong {
+        text-transform: uppercase;
+    }
+
+    .derpy_staff_un>span>i {
+        font-weight: 500;
+        margin: 5px 0 0;
+    }
+
+    .derpy_pa_predefs {
+        grid-column: 3;
+        display: flex;
+        grid-row: 2/4;
+        margin: 0 0 20px 9px;
+    }
+
+    .derpy_pa_predefs>h3 {
+        writing-mode: vertical-rl;
+        transform: rotate(180deg);
+        text-align: right;
+    }
+
+    .derpy_pa_predefs>h3 i {
+        vertical-align: -2px;
+        color: var(--derpy_coul1)
+    }
+
+    .derpy_predefs_liste {
+        margin: -5px -5px -5px 6px;
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+    .derpy_predefs_liste a {
+        flex-basis: 0;
+        flex-grow: 1;
+        margin: 5px;
+    }
+
+    .derpy_predefs_liste img {
+        border-radius: 12px;
+    }
+
+    .derpy_pa_preliens {
+        grid-column: 3;
+        grid-row: 4/9;
+        margin: 0 0 0 9px;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .derpy_pa_preliens>h3 {
+        text-align: right;
+    }
+
+    .derpy_pa_preliens>h3>i {
+        color: var(--derpy_coul3);
+    }
+
+    .derpy_preliens_liste {
+        margin: 7px 0 0 0;
+        padding: 15px;
+        border: 1px solid var(--derpy_acct);
+        border-radius: 20px;
+        height: 180px;
+        flex-grow: 1;
+    }
+
+    .derpy_preliens_liste ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        height: 100%;
+        overflow: auto;
+    }
+
+    .derpy_preliens_liste li {
+        border-bottom: 1px solid var(--derpy_acct);
+        padding: 4px 7px;
+    }
+
+    .derpy_preliens_liste li:last-child {
+        border: 0
+    }
+
+    .derpy_preliens_liste a {
+        color: var(--derpy_txt);
+        font-weight: 400;
+        line-height: 1.2;
+    }
+
+    .derpy_prelien_groupe,
+    .derpy_prelien_genre {
+        font-family: var(--derpy_font_titres);
+        text-transform: uppercase;
+        font-size: 1.2em;
+        font-weight: 700;
+    }
+
+    .derpy_pa_preliens:has(+ .derpy_pa_event .derpy_event:not(:empty)) {
+        grid-row: 4/6;
+    }
+
+    .derpy_pa_event {
+        grid-column: 3;
+        grid-row: 6/9;
+        margin: 15px 0 0 9px;
+    }
+
+    .derpy_pa_event>h3>i {
+        color: var(--derpy_coul2);
+    }
+
+    .derpy_event {
+        background: var(--derpy_fond2);
+        border-radius: 20px;
+        margin: 7px 0 0 0;
+        padding: 15px;
+        display: grid;
+        grid-template-columns: 2fr 3fr;
+        grid-template-rows: 1fr 1fr;
+    }
+
+    .derpy_event_img {
+        margin: 0 15px 0 0;
+        grid-row: 1/3;
+    }
+
+    .derpy_event_img>img {
+        border-radius: 9px;
+    }
+
+    .derpy_event_link {
+        text-transform: lowercase;
+        font-size: 5rem;
+        font-family: var(--derpy_font_acct);
+        font-weight: 400;
+        line-height: 0.7;
+        align-self: end;
+        justify-self: center;
+        padding: 0 15px;
+    }
+
+    .derpy_event_texte {
+        text-align: center;
+        font-family: var(--derpy_font_titres);
+        font-size: 2rem;
+        font-weight: 300;
+        line-height: 1;
+    }
+
+    .derpy_pa_topsites {
+        grid-column: 2;
+        grid-row: 8;
+        margin: 0 9px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .derpy_pa_topsites>h3>i {
+        color: var(--derpy_acct2);
+    }
+
+    .derpy_ts_liste {
+        margin: 0 0 0 9px;
+        font-size: 32px;
+    }
+
+    .derpy_ts_liste a:nth-child(3n+1) {
+        color: var(--derpy_coul1);
+    }
+
+    .derpy_ts_liste a:nth-child(3n+2) {
+        color: var(--derpy_coul2);
+    }
+
+    @media (min-width:950px) and (max-width:1060px) {
+        .derpy_event_link {
+            font-size: 4rem;
+        }
+    }
+
+    @media (min-width:675px) and (max-width:950px) {
+        .derpy_pa {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .derpy_pa_predefs {
+            grid-column: 1;
+            grid-row: 10/12;
+            margin: 20px 9px 0 0;
+        }
+
+        .derpy_predefs_liste a {
+            flex-basis: 40%;
+        }
+
+        .derpy_pa_preliens,
+        .derpy_pa_preliens:has(+ .derpy_pa_event .derpy_event:not(:empty)) {
+            grid-row: 10;
+            grid-column: 2;
+            margin: 20px 0 0 9px;
+        }
+
+        .derpy_pa_event {
+            grid-row: 11;
+            grid-column: 2;
+            margin: 15px 0 0 9px;
+        }
+    }
+
+    @media (max-width:675px) {
+        .derpy_pa {
+            display: block;
+        }
+
+        .derpy_pa>h3>i {
+            transform: rotate(90deg);
+        }
+
+        .derpy_pa_contexte {
+            margin: 9px 0 20px;
+        }
+
+        .derpy_pa_image {
+            margin: 0 0 20px;
+        }
+
+        .derpy_pa_recents {
+            margin: 0 0 20px;
+        }
+
+        .derpy_recent_liste {
+            height: unset;
+        }
+
+        .derpy_pa_predefs {
+            margin: 20px 0 0;
+        }
+
+        .derpy_pa_preliens {
+            margin: 20px 0 0;
+        }
+
+        .derpy_preliens_liste {
+            height: unset;
+        }
+
+        .derpy_pa_event {
+            margin: 20px 0;
+        }
+    }
+
+    /*-QEEL-*/
+    .derpy_qeel {
+        margin: 50px 0 0;
+        grid-template-columns: 50px 3fr 2fr 1fr 2fr;
+        display: grid;
+        grid-template-rows: min-content 2fr 1fr 2fr;
+    }
+
+    .derpy_qeel_titre {
+        grid-column: 1/6;
+        grid-row: 1;
+    }
+
+    .derpy_qeel .derpy_titrefancy {
+        padding: 0 0 26px 10px;
+        margin: 0 0 -6px;
+    }
+
+    .derpy_qeel_liens {
+        list-style: none;
+        padding: 0;
+        margin: 0 9px 9px 0;
+        grid-row: 2;
+        grid-column: 1;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .derpy_qeel_liens li {
+        flex-grow: 1;
+        margin: 3px 0;
+        height: 10px;
+    }
+
+    .derpy_qeel_liens a {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: var(--derpy_fond2);
+        padding: 9px;
+        text-align: center;
+        border-radius: 8px;
+        color: var(--derpy_acct2);
+        font-size: 1.2rem;
+        height: 100%;
+    }
+
+    .derpy_qeel_liens li:first-child {
+        margin: 0 0 3px;
+    }
+
+    .derpy_qeel_liens li:last-child {
+        margin: 3px 0 0;
+    }
+
+    .derpy_qeel_conow {
+        grid-row: 2;
+        grid-column: 2;
+        background: var(--derpy_fond2);
+        border-radius: 20px;
+        padding: 15px;
+        margin: 0 9px 9px 0;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .derpy_qeel_conow i {
+        color: var(--derpy_coul2);
+    }
+
+    .derpy_qeel_conow_over {
+        flex-grow: 1;
+        height: 140px;
+        margin: 5px 0 0;
+    }
+
+    .derpy_qeel_conow_over a {
+        font-size: 1rem;
+        line-height: 1.5;
+        color: var(--derpy_txt);
+    }
+
+    .derpy_qeel_conow_over a::after,
+    .derpy_qeel_cosrec_over a::after {
+        content: '\0020\00B7\0020';
+        color: var(--derpy_txt);
+    }
+
+    .derpy_qeel_conow_over a:last-of-type::after,
+    .derpy_qeel_cosrec_over a:last-of-type::after {
+        content: unset;
+    }
+
+    .derpy_qeel_img {
+        grid-row: 3/5;
+        grid-column: 1/3;
+        margin: 9px 9px 0 0;
+        border-radius: 20px;
+        overflow: hidden;
+    }
+
+    .derpy_qeel_cosrec {
+        grid-row: 2/4;
+        grid-column: 3/5;
+        margin: 0 9px 9px;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .derpy_qeel_cosrec .derpy_titrepaqeel {
+        text-align: right;
+    }
+
+    .derpy_qeel_cosrec i {
+        color: var(--derpy_coul3);
+    }
+
+    .derpy_qeel_cosrec_over {
+        flex-grow: 1;
+        height: 175px;
+        border: 1px solid var(--derpy_acct);
+        border-radius: 20px;
+        padding: 15px;
+    }
+
+    .derpy_qeel_cosrec_over a {
+        font-size: 1rem;
+        line-height: 1.5;
+        color: var(--derpy_txt);
+    }
+
+    .derpy_qeel_cosrec_over>div {
+        height: 100%;
+    }
+
+    .derpy_qeel_groupes {
+        list-style: none;
+        padding: 0;
+        margin: 0 0 9px 9px;
+        grid-row: 2/4;
+        grid-column: 5;
+    }
+
+    .derpy_qeel_groupes li {
+        margin: 8px 0;
+    }
+
+    .derpy_qeel_groupes a {
+        background: var(--derpy_groupe);
+        border-radius: 60px;
+        min-height: 60px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 8px 8px 8px 25px;
+        color: var(--derpy_fond2);
+        position: relative;
+        z-index: 1;
+        line-height: 1;
+        overflow: hidden;
+    }
+
+    .derpy_qeel_groupes li:first-of-type {
+        margin: 0 0 8px;
+    }
+
+    .derpy_qeel_groupes li:last-of-type {
+        margin: 8px 0 0;
+    }
+
+    .derpy_qeel_groupes_nbre {
+        display: flex;
+        width: 44px;
+        height: 44px;
+        background: var(--derpy_fond);
+        border-radius: 100%;
+        align-items: center;
+        justify-content: center;
+        color: var(--derpy_txt);
+        font-weight: 400;
+        margin: 0 0 0 15px;
+        flex-shrink: 0;
+    }
+
+    .derpy_qeel_groupes a::after {
+        content: '';
+        position: absolute;
+        z-index: -1;
+        right: -130px;
+        top: -2px;
+        bottom: -2px;
+        width: 200px;
+        background: var(--derpy_groupe);
+        transform: skew(-25deg, 0);
+        transition: var(--derpy_transi);
+        mix-blend-mode: multiply;
+        opacity: 0.4;
+    }
+
+    .derpy_qeel_groupes a:hover::after {
+        right: -100px;
+    }
+
+    .derpy_qeel_stats {
+        grid-row: 4;
+        grid-column: 3;
+        margin: 9px 9px 0 9px;
+        display: flex;
+    }
+
+    .derpy_qeel_stats .derpy_titrepaqeel {
+        writing-mode: vertical-rl;
+        transform: rotate(180deg);
+        text-align: right;
+    }
+
+    .derpy_qeel_stats h3.derpy_titrepaqeel i {
+        color: var(--derpy_coul2);
+        vertical-align: -2px;
+    }
+
+    .derpy_qeel_stats_bloc {
+        background: var(--derpy_fond2);
+        border-radius: 20px;
+        padding: 20px;
+        margin: 0 0 0 6px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        align-content: center;
+        justify-content: center;
+        text-align: center;
+        flex-grow: 1;
+    }
+
+    .derpy_qeel_stats_insc {
+        width: 100%;
+        container: derpy_insc / inline-size;
+    }
+
+    .derpy_qeel_stats_insc strong {
+        line-height: 1;
+        font-size: 60cqw;
+        font-weight: 100;
+    }
+
+    .derpy_qeel_stats_posts strong {
+        line-height: 1;
+        font-size: 1.5rem;
+        font-weight: 300;
+        margin: 0 6px 0 0;
+    }
+
+    .derpy_qeel_stats_bloc>hr {
+        width: 100%;
+        margin: 20px 0;
+    }
+
+    .derpy_qeel_stats_label {
+        font-weight: 700;
+    }
+
+    .derpy_qeel_newest {
+        grid-row: 4;
+        grid-column: 4/6;
+        background: var(--derpy_deg);
+        border-radius: 20px;
+        margin: 9px 0 0 9px;
+        position: relative;
+        z-index: 1;
+        padding: 35px;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .derpy_qeel_newest::before,
+    .derpy_qeel_newest::after {
+        content: '';
+        position: absolute;
+        z-index: -1;
+    }
+
+    .derpy_qeel_newest::before {
+        background: var(--derpy_fond);
+        inset: 1px;
+        border-radius: 19px;
+    }
+
+    .derpy_qeel_newest::after {
+        background: var(--derpy_fond2);
+        inset: 20px;
+        border-radius: 15px;
+    }
+
+    .derpy_qeel_newest h3.derpy_titrepaqeel {
+        font-size: 1.5rem;
+    }
+
+    .derpy_qeel_newest i {
+        color: var(--derpy_coul3);
+    }
+
+    .derpy_qeel_nwuser {
+        margin: 5px 0 0;
+        flex-grow: 1;
+        min-height: 75px;
+        display: flex;
+        align-items: center;
+    }
+
+    .derpy_qeel_nwuser a {
+        font-size: 3rem;
+        font-family: var(--derpy_font_titres);
+        font-weight: 400;
+        line-height: .8;
+    }
+
+    .derpy_qeel_nwuser a strong {
+        font-weight: 400;
+    }
+
+    .derpy_qeel_nwuser>img {
+        margin: 0 13px 0 0;
+        border-radius: 7px;
+        flex-shrink: 0;
+        max-width: 80px;
+    }
+
+    @media (min-width:630px) and (max-width:950px) {
+        .derpy_qeel {
+            grid-template-columns: 50px 3fr 1fr 4fr;
+            grid-template-rows: min-content 1fr min-content min-content;
+        }
+
+        .derpy_qeel_titre {
+            grid-column: 1/5;
+        }
+
+        .derpy_qeel_img {
+            grid-row: 2;
+            grid-column: 4;
+            margin: 0 0 9px 9px;
+        }
+
+        .derpy_qeel_conow {
+            grid-column: 2/4
+        }
+
+        .derpy_qeel_cosrec {
+            grid-row: 3;
+            grid-column: 1/4;
+            margin: 9px 9px 9px 0;
+        }
+
+        .derpy_qeel_groupes {
+            grid-row: 3;
+            grid-column: 4;
+            margin: 9px 0 9px 9px;
+        }
+
+        .derpy_qeel_stats {
+            grid-column: 1/3;
+        }
+
+        .derpy_qeel_newest {
+            grid-column: 3/5;
+        }
+    }
+
+    @media (max-width:630px) {
+        .derpy_qeel {
+            grid-template-columns: 50px 1fr;
+        }
+
+        .derpy_qeel_titre {
+            grid-column: 1/3;
+        }
+
+        .derpy_qeel_cosrec {
+            grid-row: 5;
+            grid-column: 1/3;
+            margin: 9px 0;
+        }
+
+        .derpy_qeel_img {
+            margin: 9px 0
+        }
+
+        .derpy_qeel_conow {
+            margin-right: 0;
+        }
+
+        .derpy_qeel_groupes {
+            grid-row: 6;
+            grid-column: 1/3;
+            margin: 9px 0;
+        }
+
+        .derpy_qeel_stats {
+            grid-row: 7;
+            grid-column: 1/3;
+            margin: 9px 0;
+        }
+
+        .derpy_qeel_stats_insc strong {
+            font-size: 6rem;
+        }
+
+        .derpy_qeel_newest {
+            grid-row: 8;
+            margin: 9px 0 0;
+            grid-column: 1/3;
+        }
+    }
+    /*-Connexion rapide-*/
+    .user_login_form {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+    }
+    .password-container {
+        grid-row: 2;
+        margin: 7px 15px 0 0;
+    }
+    .user_login_form > label {
+        font-size: .8rem;
+        line-height: 1;
+    }
+    .fl_username {
+        margin: 0 15px 0 0;
+    }
+    .fl_password {
+        flex-grow: 1;
+    }
+    .user_login_form .mainoption {
+        margin: 5px 0 0;
+    }
+</style>
+<div class="derpy_pa">
+    <h2 class="derpy_titre derpy_pa_bienv">
+        <i class="fa-regular fa-star"></i><span class="derpy_titrefancy">Bienvenue</span> <span class="derpy_titreplain derpy_pa_user"></span>
+    </h2>
+    <script>
+        if (_userdata['username'] == "Anonymous") {
+            document.querySelector('.derpy_pa_user').innerHTML = 'Invité';
+        }
+        else {
+            document.querySelector('.derpy_pa_user').innerHTML = _userdata['username'];
+        }
+    </script>
+    <h3 class="derpy_titrepaqeel">Forum RPG <strong>fantastique</strong> <i class="fa-solid fa-arrow-right"></i>
+    </h3>
+    <div class="derpy_pa_contexte">
+        <div>
+            <strong>Lorem ipsum dolor sit amet,</strong> consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+        </div>
+    </div>
+    <div class="derpy_pa_image"><img src="https://i.servimg.com/u/f28/20/62/35/43/kpop_d10.jpg" alt="Texte alternatif de l'image"/></div>
+
+    <!-- BEGIN giefmod_index1 -->
+    {giefmod_index1.MODVAR}
+    <!-- END giefmod_index1 -->
+
+    <div class="derpy_pa_staff">
+        <h3 class="derpy_titrepaqeel">Membres du <strong>staff</strong> <i class="fa-solid fa-arrow-down"></i></h3>
+        <div class="derpy_staff_liste">
+            <a href="/LIEN" class="derpy_staff_un">
+                <img src="https://i.servimg.com/u/f28/20/62/35/43/57997510.jpg" />
+                <span>
+                    <strong>Pseudo</strong>
+                    <i>fonda</i>
+                </span>
+            </a>
+            <a href="/LIEN" class="derpy_staff_un">
+                <img src="https://i.servimg.com/u/f28/20/62/35/43/tumblr11.jpg" />
+                <span>
+                    <strong>Pseudo</strong>
+                    <i>admin</i>
+                </span>
+            </a>
+            <a href="/LIEN" class="derpy_staff_un">
+                <img src="https://i.servimg.com/u/f28/20/62/35/43/tumblr12.jpg" />
+                <span>
+                    <strong>Pseudo</strong>
+                    <i>admin</i>
+                </span>
+            </a>
+        </div>
+    </div>
+
+    <div class="derpy_pa_predefs">
+        <h3 class="derpy_titrepaqeel"><i class="fa-solid fa-arrow-left"></i> Prédéfinis</h3>
+        <div class="derpy_predefs_liste">
+            <a href="/" title="Prédéfini 1">
+                <img src="https://i.pinimg.com/736x/be/0f/6d/be0f6d3a1bd1ca764be7161ec0f114e7.jpg" alt="Texte alternatif de l'image" />
+                <span>Prédéfini 1</span>
+            </a>
+            <a href="/" title="Prédéfini 2">
+                <img src="https://i.pinimg.com/736x/94/24/46/9424467c6aab9c1c43db19e2eed222fd.jpg" alt="Texte alternatif de l'image" />
+                <span>Prédéfini 2</span>
+            </a>
+            <a href="/" title="Prédéfini 3">
+                <img src="https://i.pinimg.com/736x/17/c6/86/17c6865e60b1d408382be278443d0b8e.jpg" alt="Texte alternatif de l'image" />
+                <span>Prédéfini 3</span>
+            </a>
+            <a href="/" title="Prédéfini 4">
+                <img src="https://i.pinimg.com/736x/d8/25/0f/d8250f680e1e8ec967126c70fe8a2a43.jpg" alt="Texte alternatif de l'image" />
+                <span>Prédéfini 4</span>
+            </a>
+        </div>
+    </div>
+    <div class="derpy_pa_preliens">
+        <h3 class="derpy_titrepaqeel"><i class="fa-solid fa-arrow-down"></i> <strong>Préliens</strong> recherchés</h3>
+        <div class="derpy_preliens_liste">
+            <ul></ul>
+        </div>
+    </div>
+    <div class="derpy_pa_event">
+        <h3 class="derpy_titrepaqeel"><strong>Événement</strong> du moment <i class="fa-solid fa-arrow-down"></i>
+        </h3>
+        <div class="derpy_event">
+            <!-- BEGIN message_admin_index -->
+            <!-- BEGIN message_admin_txt -->
+            {message_admin_index.message_admin_txt.MES_TXT}
+            <!-- END message_admin_txt -->
+            <!-- END message_admin_index -->
+        </div>
+    </div>
+    <div class="derpy_pa_topsites">
+        <h3 class="derpy_titrepaqeel">Top-sites <i class="fa-solid fa-arrow-right"></i></h3>
+        <div class="derpy_ts_liste">
+            <a href="/LIEN" title="Votez !"><i class="fa-regular fa-moon"></i><span>Topsite 1</span></a>
+            <a href="/LIEN" title="Votez !"><i class="fa-regular fa-moon"></i><span>Topsite 2</span></a>
+            <a href="/LIEN" title="Votez !"><i class="fa-regular fa-moon"></i><span>Topsite 3</span></a>
+            <a href="/LIEN" title="Votez !"><i class="fa-regular fa-moon"></i><span>Topsite 4</span></a>
+            <a href="/LIEN" title="Votez !"><i class="fa-regular fa-moon"></i><span>Topsite 5</span></a>
+        </div>
+    </div>
+
+</div>
+
+<!-- BEGIN switch_user_login_form_header -->
+<div class="panel">
+  <fieldset>
+    <form action="{S_LOGIN_ACTION}" method="post" name="form_login">
+        <div class="user_login_form center">
+            <input placeholder="{L_USERNAME}" class="inputbox fl_username" type="text" size="10" name="username" />
+            <input placeholder="{L_PASSWORD}" class="inputbox fl_password" type="password" size="10" name="password" />
+            <label>{L_AUTO_LOGIN}: <input class="radio" type="checkbox" name="autologin" {AUTOLOGIN_CHECKED} /></label>
+            {S_HIDDEN_FIELDS}
+            <input class="mainoption button1" type="submit" name="login" value="{L_LOGIN}" />
+        </div>
+    </form>
+  </fieldset>
+</div>
+<!-- END switch_user_login_form_header -->
+
+{CHATBOX_TOP}
+
+{BOARD_INDEX}
+
+<!-- BEGIN switch_user_login_form_footer -->
+<div class="panel">
+  <fieldset>
+    <form action="{S_LOGIN_ACTION}" method="post" name="form_login">
+        <div class="user_login_form center">
+            <input placeholder="{L_USERNAME}" class="inputbox fl_username" type="text" size="10" name="username" />
+            <input placeholder="{L_PASSWORD}" class="inputbox fl_password" type="password" size="10" name="password" />
+            <label>{L_AUTO_LOGIN}: <input class="radio" type="checkbox" name="autologin" {AUTOLOGIN_CHECKED} /></label>
+            {S_HIDDEN_FIELDS}
+            <input class="mainoption button1" type="submit" name="login" value="{L_LOGIN}" />
+        </div>
+    </form>
+  </fieldset>
+</div>
+<!-- END switch_user_login_form_footer -->
+
+<!-- BEGIN disable_viewonline -->
+<div class="derpy_qeel">
+    <h2 class="derpy_titre derpy_qeel_titre">
+        <i class="fa-solid fa-signal"></i><span class="derpy_titreplain">Qui est</span> <span class="derpy_titrefancy">en ligne</span>
+    </h2>
+    <ul class="derpy_qeel_liens">
+        <li><a href="/search?search_id=newposts" title="Nouveaux sujets"><i class="fa-solid fa-newspaper"></i></a><span>Nouveaux sujets</span></li>
+        <li><a href="/search?search_id=activetopics" title="Derniers sujets actifs"><i class="fa-solid fa-fire"></i><span>Derniers sujets actifs</span></a></li>
+        <li><a href="/search?search_id=egosearch" title="Voir ses sujets"><i class="fa-solid fa-feather"></i><span>Voir ses sujets</span></a></li>
+        <li><a href="/?mark=forums" title="Marquer tout comme lu"><i class="fa-solid fa-glasses"></i><span>Marquer tout comme lu</span></a></li>
+        <li><a href="/?mode=delete_cookies" title="Supprimer les cookies"><i class="fa-solid fa-cookie-bite"></i><span>Supprimer les cookies</span></a></li>
+    </ul>
+    <div class="derpy_qeel_conow">
+        <h3 class="derpy_titrepaqeel">Connecté·e·s <strong>maintenant</strong> <i class="fa-solid fa-arrow-down"></i></h3>
+        <div class="derpy_qeel_conow_over">
+            {LOGGED_IN_USER_LIST}
+        </div>
+    </div>
+    <div class="derpy_qeel_img">
+        <img src="https://i.servimg.com/u/f28/20/62/35/43/12526710.jpg" alt="Texte alternatif de l'image"/>
+    </div>
+    <div class="derpy_qeel_cosrec">
+        <h3 class="derpy_titrepaqeel"><i class="fa-solid fa-arrow-down"></i> <strong>Récemment</strong> connecté·e·s</h3>
+        <div class="derpy_qeel_cosrec_over">
+            <div>{L_CONNECTED_MEMBERS}</div>
+        </div>
+    </div>
+    <ul class="derpy_qeel_groupes">
+        <!-- BEGIN switch_group_legend -->
+        <div class="derpy_qeel_groupes_lgd">{GROUP_LEGEND}</div>
+        <!-- END switch_group_legend -->
+        <li><a href="/g3-cyan" class="group-3"><span>Cyan</span><span class="derpy_qeel_groupes_nbre">0</span></a></li>
+        <li><a href="/g4-peche" class="group-4"><span>Pêche</span><span class="derpy_qeel_groupes_nbre">0</span></a></li>
+        <li><a href="/g5-magenta" class="group-5"><span>Magenta</span><span class="derpy_qeel_groupes_nbre">0</span></a></li>
+        <li><a href="/g6-pomme" class="group-6"><span>Pomme</span><span class="derpy_qeel_groupes_nbre">0</span></a></li>
+        <li><a href="/g7-myrtille" class="group-7"><span>Myrtille</span><span class="derpy_qeel_groupes_nbre">0</span></a></li>
+        <script>
+            let titles = [],
+                nbGrp = '',
+                urlGrp = '';
+
+            document.querySelectorAll('.derpy_qeel_groupes_lgd a').forEach((groupe) => {
+                titles = groupe.getAttribute('title').split(' ');
+                nbGrp = parseInt(titles.pop()) - 1;
+                urlGrp = groupe.getAttribute('href');
+
+                document.querySelector('.derpy_qeel_groupes li a[href="' + urlGrp + '"] .derpy_qeel_groupes_nbre').innerHTML = nbGrp;
+
+            });
+        </script>
+    </ul>
+    <div class="derpy_qeel_stats">
+        <h3 class="derpy_titrepaqeel"><i class="fa-solid fa-arrow-left"></i> Statistiques</h3>
+        <div class="derpy_qeel_stats_bloc">
+            <div class="derpy_qeel_stats_insc">{TOTAL_USERS}</div>
+            <div class="derpy_qeel_stats_label">membres</div>
+            <hr />
+            <div class="derpy_qeel_stats_posts">{TOTAL_POSTS}</div>
+            <div class="derpy_qeel_stats_label">posts</div>
+        </div>
+    </div>
+    <div class="derpy_qeel_newest">
+        <h3 class="derpy_titrepaqeel"><i class="fa-solid fa-arrow-down"></i> Dernièr·e <strong>inscrit·e</strong>
+        </h3>
+        <div class="derpy_qeel_nwuser">{NEWEST_USER}</div>
+        <script>
+            const avatarTooltip = '.tooltip-content',
+                cacheTime = 1 * 60 * 60 * 1000,
+                date = +new Date(),
+                parser = new DOMParser();
+
+            let mention = document.querySelector('.derpy_qeel_nwuser a')[0],
+                id = document.querySelector('.derpy_qeel_nwuser a').getAttribute("href").replace(/.*?\/u/, '');
+
+            if ((localStorage.getItem('newerAvatar_' + id) !== null) && (localStorage.getItem('newerAvatar_' + id + '_exp') > date - cacheTime)) {
+                let avatar = document.createElement('IMG');
+                avatar.src = localStorage.getItem('newerAvatar_' + id);
+                document.querySelector('.derpy_qeel_nwuser').prepend(avatar);
+            } else {
+
+                fetch('/ajax/index.php?f=m&user_id=' + id)
+                .then(function (response) {
+                    return response.text();
+                })
+                .then(function (data) {
+                    const doc = parser.parseFromString(data, "text/html");
+                    let avatar = doc.querySelector(avatarTooltip + ' > img');
+                    if (avatar) {
+                        document.querySelector('.derpy_qeel_nwuser').prepend(avatar);
+                        localStorage.setItem('newerAvatar_' + id, avatar.src);
+                        localStorage.setItem('newerAvatar_' + id + '_exp', date);
+                    }
+                });
+            }
+        </script>
+    </div>
+</div>
+
+<!-- END disable_viewonline -->
+
+{CHATBOX_BOTTOM}
+
+{AUTO_DST}
