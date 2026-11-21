@@ -1,0 +1,88 @@
+<form name="manage" action="{S_MODCP_ACTION}" method="post">
+<h1 class="page-title">{L_MOD_CP}</h1>
+<div class="derpy_mod_desc">{L_MOD_CP_EXPLAIN}</div>
+
+<div class="derpy_tpclist_bloc">
+
+    <ul class="derpy_tpclist_liste">
+
+<!-- BEGIN topicrow -->
+<li class="derpy_tpclist_topicbloc {topicrow.FOLDER_CLASSNAME}">
+            <div class="derpy_tpclist_topic">
+                <div class="derpy_tpclist_topfond">
+                    <div class="derpy_tpclist_coches">
+                        <input type="checkbox" name="topic_id_list[]" value="{topicrow.TOPIC_ID}" />
+                    </div>
+                    <div class="derpy_tpclist_titrebloc">
+                        <div class="derpy_tpclist_folder" title="{topicrow.TOPIC_FOLDER_ALT}">
+                        </div>
+                        <div class="derpy_tpclist_titreaut">
+                            <div class="derpy_tpclist_titresuj">
+                                <h3>
+                                    {topicrow.TOPIC_TYPE}
+                                    <a class="topictitle" href="{topicrow.U_VIEW_TOPIC}">
+                                        {topicrow.ICON}
+                                        {topicrow.TOPIC_TITLE}
+                                    </a>
+                                </h3>
+                            </div>
+                            <div class="derpy_tpclist_autgoto">
+                                <div class="derpy_tpclist_auteur">
+                                    {topicrow.L_BY}&nbsp;<a href="{topicrow.U_VIEW_AUTHOR}">{topicrow.TOPIC_AUTHOR}</a>
+                                </div>
+                                <div class="derpy_tpclist_pagi">{topics_list_box.row.GOTO_PAGE_NEW}</div>
+                            </div>
+                            
+                            <!-- BEGIN switch_description -->
+                            <div class="derpy_tpclist_desctopic">{topics_list_box.row.topic.switch_description.TOPIC_DESCRIPTION}</div>
+                            <!-- END switch_description -->
+                        </div>
+                    </div>
+                
+                    <div class="derpy_tpclist_infos">
+                        <div class="derpy_tpclist_stats">
+                            <div class="derpy_tpclist_stat">
+                                <strong>{topicrow.REPLIES}</strong>
+                                <div>réps</div>
+                            </div>
+                        </div>
+                        <div class="derpy_tpclist_lastp">
+                            <div class="derpy_tpclist_lastp_time">{topicrow.LAST_POST_TIME}</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+		</li>
+        <!-- END topicrow -->
+    </ul>
+
+</div>
+<div class="derpy_sujs_outils">
+	<div class="pagination">
+		{PAGINATION}
+	</div>
+</div>
+<div class="derpy_suj_watch">
+    <div class="derpy_suj_watchliens">
+        <a href="#" onclick="this.value=check('select','manage');return false;">{L_SELECT_ALL}</a> · <a href="#" onclick="this.value=check('unselect','manage');return false;">{L_USELECT_ALL}</a>
+    </div>
+</div>
+<div class="panel">
+    <div class="inner">
+        <fieldset class="submit-buttons">
+			{S_HIDDEN_FIELDS}
+			<!-- BEGIN switch_delete --><input class="button1" type="submit" name="delete" value="{L_DELETE}" />
+			<!-- END switch_delete -->
+			<input class="button1" type="submit" name="trash" value="{L_TRASH}"/>
+			<input class="button1" type="submit" name="move" value="{L_MOVE}" />
+			<input class="button1" type="submit" name="lock" value="{L_LOCK}" />
+			<input class="button1" type="submit" name="unlock" value="{L_UNLOCK}" />
+			<!-- BEGIN switch_sticky --><input class="button1" type="submit" name="sticky" value="{L_STICKY}" /><!-- END switch_sticky -->
+			<!-- BEGIN switch_announce --><input class="button1" type="submit" name="announce" value="{L_ANNOUNCE}" /><!-- END switch_announce -->
+			<!-- BEGIN switch_normal --><input class="button1" type="submit" name="normal" value="{L_NORMAL}" /><!-- END switch_normal -->
+		</fieldset>
+    </div>
+</div>
+	
+
+</form>
