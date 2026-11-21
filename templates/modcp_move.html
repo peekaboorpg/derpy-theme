@@ -1,0 +1,28 @@
+<form action="{S_MODCP_ACTION}" method="post">
+
+<div class="panel">
+	<div class="inner">
+	<h1 class="page-title">{MESSAGE_TITLE}</h1>
+	<fieldset class="fields1">
+	<dl>
+		<dt><label>{L_MOVE_TO_FORUM}</label></dt>
+		<dd>{S_FORUM_SELECT}</dd>
+	</dl>
+	<!-- BEGIN switch_leave_shadow -->
+	<dl>
+		<dt>&nbsp;</dt>
+		<dd><label><input name="move_leave_shadow" type="checkbox" />{L_LEAVESHADOW}</label></dd>
+	</dl>
+	<!-- END switch_leave_shadow -->
+	
+          <p>{MESSAGE_TEXT}</p>
+          
+          <div style="margin:15px 0 0">
+		{S_HIDDEN_FIELDS}
+		<input class="button1" type="submit" name="confirm" value="{L_YES}" />&nbsp;
+		<input class="button2" type="submit" name="cancel" value="{L_NO}" />
+	</div>
+	</fieldset>
+</div>
+</div>
+</form>

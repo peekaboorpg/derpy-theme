@@ -1,0 +1,55 @@
+<form action="{S_SPLIT_ACTION}" method="post">
+    <h1 class="page-title">{L_SPLIT_TOPIC}</h1>
+    <div class="panel">
+        <div class="inner">
+            <fieldset>
+                <p style="margin-top:0">{L_SPLIT_TOPIC_EXPLAIN}</p>
+                <dl>
+                    <dt><label>{L_SPLIT_SUBJECT}</label></dt>
+                    <dd><input class="inputbox narrow" type="text" name="subject" maxlength="{MAX_TOPIC_LENGTH}" /></dd>
+                </dl>
+                <dl>
+                    <dt><label>{L_SPLIT_FORUM}</label></dt>
+                    <dd>{S_FORUM_SELECT}</dd>
+                </dl>
+            </fieldset>
+
+            <fieldset class="submit-buttons" style="margin:15px 0 0">
+                <input class="button2" type="submit" name="split_type_all" value="{L_SPLIT_POSTS}" />&nbsp;
+                <input class="button2" type="submit" name="split_type_beyond" value="{L_SPLIT_AFTER}" />
+            </fieldset>
+        </div>
+    </div>
+
+    <div class="derpy_tpclist_bloc">
+        <!-- BEGIN postrow -->
+        <div class="derpy_tpclist_searchbloc">
+            <div class="derpy_tpclist_search">
+
+                <div class="derpy_tpclist_searchinfos">
+                    <p>Sélectionner : {postrow.S_SPLIT_CHECKBOX}</p>
+                    <p>{L_POSTED} {postrow.POST_DATE} {postrow.L_TOPIC_BY} <strong>{postrow.POSTER_NAME}</strong></p>
+                </div>
+                <div class="derpy_suj_postbloc">
+                    <div class="derpy_suj_postbody">
+                        <div class="derpy_suj_content">
+                            {postrow.MESSAGE}
+                        </div>
+                    </div> 
+                </div>
+            </div>
+        </div>
+        <!-- END postrow -->
+    </div>
+    <div class="panel">
+        <div class="inner">
+            <fieldset class="submit-buttons">
+                <input class="button2" type="submit" name="split_type_all" value="{L_SPLIT_POSTS}" />&nbsp;
+                <input class="button2" type="submit" name="split_type_beyond" value="{L_SPLIT_AFTER}" />
+                {S_HIDDEN_FIELDS}
+            </fieldset>
+        </div>
+    </div>
+
+
+</form>

@@ -1,0 +1,61 @@
+<h1 class="page-title">{L_TITLE}</h1>
+<div class="panel">
+    <div class="inner">
+		<fieldset>
+            <dl>
+                <dt><label>{L_SUBJECT} : </label></dt>
+                <dd>{SUBJECT}</dd>
+            </dl>
+            <dl>
+                <dt><label>{L_POSTER} : </label></dt>
+                <dd>{POSTER}</dd>
+            </dl>
+            <dl>
+                <dt><label>{L_IP} : </label></dt>
+                <dd>{IP1} [ {IP2} ]</dd>
+            </dl>
+            <dl>
+                <dt><label>{L_POSTED} : </label></dt>
+                <dd>{POSTED}</dd>
+            </dl>
+		</fieldset>
+    </div>
+</div>
+
+<h1 class="page-title">{L_IP_INFO}</h1>
+<div class="panel">
+	<div class="inner">
+
+		<div class="h3">{L_THIS_POST_IP}</div>
+        <div>{IP} [ {POSTS} ]</div>
+        <div>[ <a href="{U_LOOKUP_IP}">{L_LOOKUP_IP}</a> ]</div>
+        
+		<div class="h3">{L_OTHER_USERS}</div>
+        <ul>
+            <!-- BEGIN userrow -->
+            <li>
+                <div><a href="{userrow.U_PROFILE}">{userrow.USERNAME}</a> [ {userrow.POSTS} ]</div>
+                <div><a title="{userrow.L_SEARCH_POSTS}" href="{userrow.U_SEARCHPOSTS}">{userrow.L_SEARCH}</a></div>
+            </li>
+			<!-- END userrow -->
+        </ul>
+        
+        <div class="h3">{L_OTHER_IPS}</div>
+		<ul>
+            <!-- BEGIN iprow -->
+            <li>
+                <div>{iprow.IP} [ {iprow.POSTS} ]</div>
+                <div>[ <a href="{iprow.U_LOOKUP_IP}">{L_LOOKUP_IP}</a> ]</div>
+            </li>
+			<!-- END iprow -->
+        </ul>
+            
+	</div>
+</div>
+
+<h1 class="page-title">{L_PREVIEW}</h1>
+<div class="panel">
+    <div class="inner">
+		{PREVIEW_NEW}
+	</div>
+</div>
