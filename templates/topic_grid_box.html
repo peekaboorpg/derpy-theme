@@ -1,0 +1,101 @@
+<!-- BEGIN topics_grid_box -->
+<div class="derpy_tpclist_bloc">
+<!-- BEGIN row -->
+<!-- BEGIN header_table -->
+    <div class="derpy_tpclist_titre"><h2>{topics_grid_box.row.L_TITLE}</h2></div>
+	<ul class="derpy_tpclist_liste">
+<!-- END header_table -->
+
+<!-- BEGIN header_row -->
+<!-- END header_row -->
+
+<!-- BEGIN topic -->
+
+	<!-- BEGIN table_sticky -->
+    </ul>
+	<div class="derpy_tpclist_titre"><h2>Sujets</h2></div>
+	<ul class="derpy_tpclist_liste">
+	<!-- END table_sticky -->
+
+		<li class="derpy_tpclist_topicbloc {topics_grid_box.row.FOLDER_CLASSNAME}<!-- BEGIN line_sticky --> derpy_tpclist_sticktop<!-- END line_sticky -->" {topics_list_box.row.ICON}>
+            <div class="derpy_tpclist_topic">
+                <div class="derpy_tpclist_topfond">
+                    <div class="derpy_tpclist_coches">
+                        <!-- BEGIN single_selection -->
+                        <input type="radio" name="{topics_grid_box.FIELDNAME}" value="{topics_grid_box.row.FID}" {topics_grid_box.row.L_SELECT} />
+                        <!-- END single_selection -->
+                    </div>
+                    <div class="derpy_tpclist_titrebloc">
+                        <div class="derpy_tpclist_folder" title="{topics_grid_box.row.L_TOPIC_FOLDER_ALT}">
+                        </div>
+                        <div class="derpy_tpclist_cover"><img src="{topics_grid_box.row.U_FB_IMAGE}"/></div>
+                        <div class="derpy_tpclist_titreaut">
+                            <div class="derpy_tpclist_titresuj">
+                                <h3>
+                                    {topics_grid_box.row.PARTICIPATE_POST_IMG}
+                                    {topics_grid_box.row.TOPIC_TYPE}
+                                    <a class="topictitle" href="{topics_grid_box.row.U_VIEW_TOPIC}">
+                                        {topics_grid_box.row.TOPIC_TITLE}
+                                    </a>
+                                </h3>
+                            </div>
+                            <div class="derpy_tpclist_autgoto">
+                                <div class="derpy_tpclist_auteur">
+                                    {topics_grid_box.row.L_BY}&nbsp;{topics_grid_box.row.TOPIC_AUTHOR}
+                                </div>
+                                <div class="derpy_tpclist_pagi">{topics_grid_box.row.GOTO_PAGE_NEW}</div>
+                            </div>
+                            
+                            <!-- BEGIN switch_description -->
+                            <div class="derpy_tpclist_desctopic">{topics_grid_box.row.topic.switch_description.TOPIC_DESCRIPTION}</div>
+                            <!-- END switch_description -->
+                        </div>
+                    </div>
+                
+                    <div class="derpy_tpclist_infos">
+                        <div class="derpy_tpclist_stats">
+                            <div class="derpy_tpclist_stat">
+                                <strong>{topics_grid_box.row.REPLIES}</strong>
+                                <div>réps</div>
+                            </div>
+                            <div class="derpy_tpclist_stat">
+                                <strong>{topics_grid_box.row.VIEWS}</strong>
+                                <div>vues</div>
+                            </div>
+                        </div>
+                        <!-- BEGIN avatar -->
+                        <div class="derpy_tpclist_lastp_avatar">{topics_grid_box.row.topic.avatar.LAST_POST_AVATAR}</div>
+                        <!-- END avatar -->
+                        <div class="derpy_tpclist_lastp">
+                            <div class="derpy_tpclist_lastp_time">{topics_grid_box.row.LAST_POST_TIME}</div>
+                            <div class="derpy_tpclist_lastp_aut">{topics_grid_box.row.LAST_POST_AUTHOR}</div>
+                            <div class="derpy_tpclist_lastp_icon">{topics_grid_box.row.LAST_POST_IMG}</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+		</li>
+<!-- END topic -->
+<!-- BEGIN no_topics -->
+<li class="derpy_tpclist_notopic">
+	{topics_grid_box.row.L_NO_TOPICS}
+</li>
+<!-- END no_topics -->
+
+<!-- BEGIN bottom -->
+</ul>
+<!-- END bottom -->
+<!-- BEGIN spacer --><!-- END spacer -->
+<!-- END row -->
+</div>
+<!-- END topics_grid_box -->
+<script>
+    $('.derpy_tpclist_topicbloc').each(function () {
+        let background_image = '';
+        if($(this).attr('style')) {
+            background_image = $(this).attr('style').replace(/background-image: url\(|\);/g, '');
+            $(this).find('h3 a').prepend('<img class="derpy_tpclist_icon" src="' + background_image + '" />');
+            $(this).attr('style', '');
+        }
+    });
+</script>
