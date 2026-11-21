@@ -1,0 +1,63 @@
+<div class="derpy_pa_recents">
+	<h3 class="derpy_titrepaqeel">
+          <strong>Messages</strong> récents <i class="fa-solid fa-arrow-down"></i>
+	</h3>
+
+  <!-- BEGIN scrolling_row -->
+	{MARQUEE_JS_SRC}
+  
+	<div class="marquee" data-direction='{SCROLL_WAY}' data-duration='{SCROLL_DELAY}' data-pauseOnHover="true" style="overflow:hidden;height:{SCROLL_HEIGHT}px;">
+        <!-- BEGIN recent_topic_row -->
+          
+          <div class="derpy_recent">
+            <div class="derpy_recent_inner">
+              <a href="{scrolling_row.recent_topic_row.U_TITLE}" title="{scrolling_row.recent_topic_row.L_TITLE}" class="derpy_recent_title" >{scrolling_row.recent_topic_row.L_TOPIC_TITLE}</a>
+              <div class="derpy_recent_author">
+                
+                <i class="fa-regular fa-user"></i>
+                
+                <!-- BEGIN switch_poster -->
+                <a href="{scrolling_row.recent_topic_row.switch_poster.U_POSTER}" >{scrolling_row.recent_topic_row.switch_poster.S_POSTER}</a>
+                <!-- END switch_poster -->
+                
+                <!-- BEGIN switch_poster_guest -->
+                <strong>{scrolling_row.recent_topic_row.switch_poster_guest.S_POSTER}</strong>
+                <!-- END switch_poster_guest -->
+                
+              </div>
+            </div>
+          </div>
+          
+	<!-- END recent_topic_row -->
+	</div>
+  
+	<script>
+		$(".marquee").marquee();
+	</script>
+<!-- END scrolling_row -->
+
+<!-- BEGIN classical_row -->
+  <div class="derpy_recent_liste">
+	<!-- BEGIN recent_topic_row -->
+          <div class="derpy_recent">
+            <div class="derpy_recent_inner">
+              <a href="{classical_row.recent_topic_row.U_TITLE}" title="{classical_row.recent_topic_row.L_TITLE}" class="derpy_recent_title" >{classical_row.recent_topic_row.L_TITLE}</a>
+              <div class="derpy_recent_author">
+                
+                <i class="fa-regular fa-user"></i>
+                
+                <!-- BEGIN switch_poster -->
+                <a href="{classical_row.recent_topic_row.switch_poster.U_POSTER}" >{classical_row.recent_topic_row.switch_poster.S_POSTER}</a>
+                <!-- END switch_poster -->
+                
+                <!-- BEGIN switch_poster_guest -->
+                <strong>{classical_row.recent_topic_row.switch_poster_guest.S_POSTER}</strong>
+                <!-- END switch_poster_guest -->
+                
+              </div>
+            </div>
+          </div>
+	<!-- END recent_topic_row -->
+  </div>
+<!-- END classical_row -->
+</div>
