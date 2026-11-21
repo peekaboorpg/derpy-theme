@@ -1,0 +1,44 @@
+<h1 class="page-title">{L_SEARCH_MATCHES}</h1>
+<div class="derpy_sujs_outils">
+    <div class="pagination">
+        {PAGINATION}
+    </div>
+</div>
+<div class="derpy_tpclist_bloc">
+    <!-- BEGIN searchresults -->
+    <div class="derpy_tpclist_searchbloc">
+        <div class="derpy_tpclist_search">
+
+            <div class="derpy_tpclist_searchinfos">
+                <div class="h3">
+                    <a href="{searchresults.U_POST}">{searchresults.TOPIC_TITLE}</a>
+                </div>
+                <p>{searchresults.L_TOPIC_BY} {searchresults.POSTER_NAME}</p>
+                <p>{searchresults.L_TOPIC_ON} {searchresults.POST_DATE}</p>
+                <p>dans <a href="{searchresults.U_FORUM}">{searchresults.FORUM_NAME}</a></p>
+                <p><strong>{searchresults.TOPIC_REPLIES}</strong> réps &amp; {searchresults.TOPIC_VIEWS} vues</p>
+            </div>
+            <div class="derpy_suj_postbloc">
+                <div class="derpy_suj_postbody">
+                    <div class="derpy_suj_content">
+                        {searchresults.MESSAGE}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- END searchresults -->
+</div>
+<div class="derpy_sujs_outils">
+    <div class="pagination">
+        {PAGINATION}
+    </div>
+</div>
+
+<!-- BEGIN switch_image_resize -->
+<script type="text/javascript">
+//<![CDATA[
+$(resize_images({ 'selector' : '.postbody', 'max_width' : {switch_image_resize.IMG_RESIZE_WIDTH}, 'max_height' : {switch_image_resize.IMG_RESIZE_HEIGHT} }));
+//]]>
+</script>
+<!-- END switch_image_resize -->
