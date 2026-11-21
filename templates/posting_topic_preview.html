@@ -1,0 +1,32 @@
+<!-- BEGIN switch_inline_mode -->
+<div class="page-title" style="margin: 0 0 15px;">{L_TOPIC_REVIEW}</div>
+<!-- END switch_inline_mode -->
+<div class="derpy_tpclist_bloc">
+<!-- BEGIN postrow -->
+	<!-- BEGIN displayed -->
+	<div class="derpy_tpclist_searchbloc">
+        <div class="derpy_tpclist_search">
+
+            <div class="derpy_tpclist_searchinfos">
+                <p>{postrow.displayed.L_TOPIC_BY} {postrow.displayed.POSTER_NAME}</p>
+                <p>{postrow.displayed.L_TOPIC_ON} {postrow.displayed.POST_DATE}</p>
+            </div>
+            <div class="derpy_suj_postbloc">
+                <div class="derpy_suj_postbody">
+                    <div class="derpy_suj_content">
+                        {postrow.displayed.MESSAGE}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+	<!-- END displayed -->
+	<!-- BEGIN hidden -->
+	<div class="derpy_tpclist_searchbloc">
+		<div class="derpy_tpclist_search">
+			<p style="text-align:center">{postrow.hidden.MESSAGE}</p>
+		</div>
+	</div>
+	<!-- END hidden -->
+<!-- END postrow -->
+</div>
