@@ -6,7 +6,8 @@ document.addEventListener("DOMContentLoaded", function () {
     topics = '.derpy_tpclist_topicbloc',
     lientitre = '.topictitle',
     notes = 'folder_sticky',
-    annonces = 'folder_announce';
+    annonces = 'folder_announce',
+    parser = new DOMParser();
   
   let topic = "",
       link = "",

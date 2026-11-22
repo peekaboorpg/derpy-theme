@@ -9,7 +9,8 @@ document.addEventListener("DOMContentLoaded", function () {
     auteur_anns = '.derpy_tpclist_auteur',   
     notes_anns = 'folder_sticky',
     annonces_anns = 'folder_announce',
-    defaut_anns = 'quelques rps';
+    defaut_anns = 'quelques rps',
+    parser_anns = new DOMParser();
   
   let topic_anns = "",
       link_anns = "",
@@ -21,8 +22,8 @@ document.addEventListener("DOMContentLoaded", function () {
         return response.text();
     })
     .then(function (data) {
-        const doc = parser.parseFromString(data, "text/html");
-        const anns = doc.querySelectorAll(topics_anns);
+        const doc_anns = parser_anns.parseFromString(data, "text/html");
+        const anns = doc_anns.querySelectorAll(topics_anns);
 
         anns.forEach((ann) => {
 
