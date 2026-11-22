@@ -1,0 +1,43 @@
+<div class="derpy_tooltip">
+	<div class="derpy_tltp_avatar">
+		<img src="{USER_AVATAR}" alt="{USER_NAME}" loading="lazy" />
+	</div>
+	<div class="derpy_tltp_infos">
+		<div class="derpy_tltp_name">{USER_NAME_COLORED}</div>
+		<!-- BEGIN switch_rank_info -->
+		<div class="derpy_tltp_rang">{switch_rank_info.RANK_TITLE}</div>
+		<!-- END switch_rank_info -->
+		<div class="derpy_tltp_boutons">
+			<ul>
+				<!-- BEGIN switch_button_tooltip_PROFILE -->
+				<li>
+					<a href="{switch_button_tooltip_PROFILE.URL}" title="{switch_button_tooltip_PROFILE.LANG}">
+						Profil
+					</a>
+				</li>
+				<!-- END switch_button_tooltip_PROFILE -->
+				<!-- BEGIN switch_button_tooltip_PM -->
+				<li>
+					<a href="{switch_button_tooltip_PM.URL}" title="{switch_button_tooltip_PM.LANG}">
+						MP
+					</a>
+				</li>
+				<!-- END switch_button_tooltip_PM -->
+				<!-- BEGIN switch_button_tooltip_MESSAGES -->
+				<li>
+					<a href="{switch_button_tooltip_MESSAGES.URL}" rel="nofollow" title="{switch_button_tooltip_MESSAGES.LANG}">
+						Messages postés
+					</a>
+				</li>
+				<!-- END switch_button_tooltip_MESSAGES -->
+				<!-- BEGIN switch_followers -->
+				<li>
+					<button onclick="doFollowAction(this);" data-id="{USER_ID}" class="derpy_tltp_suivre">
+						{L_FOLLOW_TXT}
+					</button>
+				</li>
+				<!-- END switch_followers -->
+			</ul>
+		</div>
+	</div>
+</div>

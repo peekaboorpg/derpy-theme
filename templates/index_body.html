@@ -1143,17 +1143,17 @@
         </h3>
         <div class="derpy_qeel_nwuser">{NEWEST_USER}</div>
         <script>
-            const avatarTooltip = '.tooltip-content',
+            const avatarTooltip = '.derpy_tltp_avatar',
                 cacheTime = 1 * 60 * 60 * 1000,
                 date = +new Date(),
-                parser = new DOMParser();
+                parser_derav = new DOMParser();
 
             let mention = document.querySelector('.derpy_qeel_nwuser a')[0],
                 id = document.querySelector('.derpy_qeel_nwuser a').getAttribute("href").replace(/.*?\/u/, '');
 
             if ((localStorage.getItem('newerAvatar_' + id) !== null) && (localStorage.getItem('newerAvatar_' + id + '_exp') > date - cacheTime)) {
                 let avatar = document.createElement('IMG');
-                avatar.src = localStorage.getItem('newerAvatar_' + id);
+                avatar.setAttribute('src',localStorage.getItem('newerAvatar_' + id));
                 document.querySelector('.derpy_qeel_nwuser').prepend(avatar);
             } else {
 
@@ -1162,8 +1162,8 @@
                     return response.text();
                 })
                 .then(function (data) {
-                    const doc = parser.parseFromString(data, "text/html");
-                    let avatar = doc.querySelector(avatarTooltip + ' > img');
+                    const doc_derav = parser_derav.parseFromString(data, "text/html");
+                    let avatar = doc_derav.querySelector(avatarTooltip + ' > img');
                     if (avatar) {
                         document.querySelector('.derpy_qeel_nwuser').prepend(avatar);
                         localStorage.setItem('newerAvatar_' + id, avatar.src);

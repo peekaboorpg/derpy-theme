@@ -830,6 +830,79 @@
 .derpy_suj_hid_message + .derpy_suj_hid_bloc {
     margin: 20px 0 0;
 }
+/*-Mentiontags-*/
+.tooltipster-base {
+    background: var(--derpy_deg_hb);
+    padding: 1px;
+    border-radius: 12px;
+}
+.tooltipster-base .tooltipster-content {
+    background: var(--derpy_fond2);
+    border-radius: 11px;
+    padding: 16px;
+}
+.tooltipster-arrow-top span {
+    border-top-color: var(--derpy_coul3) !important;
+}
+.tooltipster-arrow-bottom span {
+    border-bottom-color: var(--derpy_coul1) !important;
+}
+.derpy_tooltip{
+    display:grid;
+    grid-template-columns: 125px 1fr;
+}
+.derpy_tltp_avatar img {
+    border-radius: 5px;
+}
+.derpy_tltp_infos{
+    padding: 0 0 0px 16px;
+    width: 140px;
+    display: flex;
+    flex-direction: column;
+}
+.derpy_tltp_name {
+    font-size: 2.2rem;
+    font-family: var(--derpy_font_titres);
+    line-height: 0.7;
+    margin: 0 0 7px;
+}
+.derpy_tltp_rang{
+    font-weight: 300;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
+    color: var(--derpy_txt);
+    font-family: var(--derpy_font_main);
+}
+.derpy_tltp_boutons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: end;
+    align-content: end;
+    margin: -3px;
+    flex-grow: 1;
+}
+.derpy_tltp_boutons ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    margin:-3px;
+}
+.derpy_tltp_boutons a, .derpy_tltp_boutons button{
+    text-transform: uppercase;
+    font-family: var(--derpy_font_titres);
+    font-weight: 400;
+    border: 1px solid;
+    color: var(--derpy_txt);
+    padding: 5px 12px;
+    border-radius: 7px;
+    font-size: 1.2rem;
+    line-height: 0.8;
+    margin: 3px;
+    text-align: center;
+    display: block;
+}
 </style>
 <script type="text/javascript">
 var hiddenMsgLabel = { visible:'{JS_HIDE_HIDDEN_MESSAGE}', hidden:'{JS_SHOW_HIDDEN_MESSAGE}' };
