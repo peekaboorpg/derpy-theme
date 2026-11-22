@@ -68,6 +68,7 @@ html {
 /*-Groupes-*/
 .group-ID {
     --derpy_groupe: var(--derpy_grpID);
+    color: var(--derpy_grpID);
 }
 
 /*--Groupes dans les sujets et les profils--*/
