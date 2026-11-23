@@ -1,0 +1,270 @@
+<style>
+	#derpy_mps_menu {
+		list-style: none;
+		padding: 0;
+		margin: -3px -3px 9px;
+		display: flex;
+		flex-wrap: wrap;
+	}
+	.derpy_mps_boxsize {
+		display: none;
+	}
+	#derpy_mps_menu li {
+		margin: 5px;
+		padding: 4px 15px;
+		position: relative;
+		z-index: 1;
+		font-weight:700
+	}
+	#derpy_mps_menu li a {
+		color: var(--derpy_txt);
+	}
+	#derpy_mps_menu li::before {
+		content: '';
+		inset: 0;
+		position: absolute;
+		background: var(--derpy_fond2);
+		z-index: -1;
+		border-radius: 6px;
+	}
+	#derpy_mps_menu li::after {
+		content: '';
+		inset: -1px;
+		position: absolute;
+		background: var(--derpy_deg);
+		z-index: -2;
+		border-radius: 7px;
+		display: block;
+	}
+	#derpy_mps_menu li:has(a)::after {
+		background: var(--derpy_fond2);
+	}
+	.derpy_mps_page-title a {
+		display: none;
+	}
+	div.panel.derpy_mps_tri fieldset {
+		display: flex;
+		flex-wrap: wrap;
+		padding: 20px;
+		align-items: center;
+		justify-content: space-between;
+	}
+	.derpy_mps_rempli, 
+	.derpy_mps_trier {
+		margin: 7px;
+	}
+	.derpy_mps_rempli {
+		flex-basis: 250px;
+	}
+	.derpy_mps_barre {
+		border: 1px solid var(--derpy_acct);
+		padding: 3px;
+		background:var(--derpy_fond2);
+		border-radius: 6px;
+		height: 35px;
+		margin: 5px 0 0;
+	}
+	.derpy_mps_intbarre {
+		background: var(--derpy_deg);
+		height: 100%;
+		border-radius: 2px;
+	}
+	.derpy_mps_trier .button1 {
+		margin: 0 0 0 8px;
+	}
+	.derpy_tpclist_topicbloc {
+		position: relative;
+		margin: 0 0 12px 30px;
+		display: flex;
+		align-items: center;
+	}
+	.derpy_tpclist_topicbloc > input {
+		position: absolute;
+		left: -30px;
+	}
+	.derpy_tpclist_topic {
+		flex-grow: 1;
+	}
+	.panel.derpy_mps_tri {
+		margin-bottom: 6px;
+	}
+	.derpy_mps_titrebloc {
+		background: var(--derpy_fond);
+		border-radius: 4px;
+		flex-grow: 1;
+		padding: 12px 15px;
+		display: flex;
+		padding: 12px 15px;
+		align-items: center;
+	}
+	.derpy_tpclist_topfond {
+		align-items: center;
+	}
+	.derpy_mps_lastp_time {
+		color: var(--derpy_acct2);
+		padding: 0 12px;
+	}
+	.derpy_mps_infos {
+		flex-basis: 200px;
+		flex-shrink: 0;
+	}
+	.derpy_mps_titresuj h3 {
+		margin: 0;
+		font-size: 1rem;
+	}
+	.derpy_mps_titresuj h3 a,
+	.derpy_mps_select a {
+		color: var(--derpy_txt);
+	}
+	.derpy_mps_autgoto {
+		margin: 3px 0 0;
+	}
+	.derpy_mps_folder::before{
+		content: '\f186';
+		font:var(--fa-font-regular);
+		font-size:2rem;
+		color:var(--derpy_acct2);
+	}
+	[data-read$="unread.png"] .derpy_mps_folder::before {
+		color: var(--derpy_coul1);
+		background-color: var(--derpy_coul1);
+		background-image: var(--derpy_deg);
+		background-size: 100%;
+		-webkit-background-clip: text;
+		-moz-background-clip: text;
+		-webkit-text-fill-color: transparent;
+		-moz-text-fill-color: transparent;
+	}
+	.derpy_tpclist_topicbloc:last-child {
+		margin: 0 0 0 30px;
+	}
+	.derpy_mps_folder {
+		margin: 0 9px 0 0;
+	}
+	.derpy_mps_select {
+		margin: 0 0 7px;
+	}
+	.derpy_mps_boutons input {
+		margin: 0 5px;
+		font-family: var(--derpy_font_main);
+		font-size: 1rem;
+		font-weight: 700;
+		padding: 6px 15px;
+	}
+	.derpy_mps_boutons .button2 {
+		background-color: var(--derpy_acct);
+	}
+</style>
+<ul id="derpy_mps_menu">
+	<li>{INBOX}</li>
+	<li>{SENTBOX}</li>
+	<li>{OUTBOX}</li>
+	<li>{SAVEBOX}</li>
+</ul>
+
+<h1 class="page-title derpy_mps_page-title">{INBOX}{SENTBOX}{OUTBOX}{SAVEBOX}</h1>
+
+<form action="{S_PRIVMSGS_ACTION}" method="post" name="privmsg_list">
+	<div class="panel derpy_mps_tri">
+		<div class="inner">
+			<fieldset>
+				<div class="derpy_mps_rempli">
+					<strong>Remplissage</strong>
+					<!-- BEGIN switch_box_size_notice -->
+					<div class="derpy_mps_boxsize">{BOX_SIZE_STATUS}</div>
+					<!-- END switch_box_size_notice -->
+					<div class="derpy_mps_barre">
+						<div class="derpy_mps_intbarre" style="width: 0%"></div>
+					</div>
+					<script>
+						let mpperc = document.querySelector('.derpy_mps_boxsize').innerText;
+						let mppercent = parseInt(mpperc.match(/\d+/));
+						let barre = document.querySelector('.derpy_mps_intbarre');
+						barre.setAttribute('style','width:'+ mppercent +'%');
+					</script>
+				</div>
+				<div class="derpy_mps_trier">
+					{L_DISPLAY_MESSAGES}: 
+					<select name="msgdays">
+					{S_SELECT_MSG_DAYS}
+					</select>
+					<input class="button1" type="submit" name="submit_msgdays" value="{L_GO}" />
+				</div>
+			</fieldset>
+		</div>
+	</div>
+	<div class="derpy_sujs_outils">
+		<div class="pagination">{PAGE_NUMBER}{PAGINATION}</div>
+		<div class="derpy_sujs_boutons">
+			<a href="/privmsg?mode=post" title="Créer un nouveau mp" class="derpy_sujs_btn_new">Nouveau</a>
+		</div>
+	</div>
+	<div class="derpy_tpclist_bloc derpy_mps_bloc">
+		<div class="derpy_tpclist_titre"><h2>Messages privés</h2></div>
+		<ul class="derpy_tpclist_liste">
+
+			<!-- BEGIN listrow -->
+			<li class="derpy_tpclist_topicbloc" data-read="{listrow.PRIVMSG_FOLDER_IMG}">
+				<input type="checkbox" name="mark[]2" value="{listrow.S_MARK_ID}" />
+				<div class="derpy_tpclist_topic">
+					<div class="derpy_tpclist_topfond">
+						<div class="derpy_mps_titrebloc">
+							<div class="derpy_mps_folder" title="{topics_list_box.row.L_TOPIC_FOLDER_ALT}">
+							</div>
+							<div class="derpy_mps_titreaut">
+								<div class="derpy_mps_titresuj">
+									<h3>
+										<a class="mpstitle" href="{listrow.U_READ}">
+											{listrow.PRIVMSG_ICON} {listrow.SUBJECT}
+										</a>
+									</h3>
+								</div>
+								<div class="derpy_mps_autgoto">
+									<div class="derpy_mps_auteur">
+										{listrow.FROM}
+									</div>
+								</div>
+							</div>
+						</div>
+					
+						<div class="derpy_mps_infos">
+							<div class="derpy_mps_lastp">
+								<div class="derpy_mps_lastp_time">{listrow.DATE}</div>
+							</div>
+						</div>
+
+					</div>
+				</div>
+
+			</li>
+			<!-- END listrow -->
+			<!-- BEGIN switch_no_messages -->
+			<li class="derpy_mps_notopic">
+				{L_NO_MESSAGES}
+			</li>
+			<!-- END switch_no_messages -->
+
+		</ul>
+	</div>
+	<div class="panel">
+		<div class="inner">
+			<div class="derpy_mps_select"><a href="javascript:select_switch_privmsg(true);">{L_MARK_ALL}</a> · <a href="javascript:select_switch_privmsg(false);">{L_UNMARK_ALL}</a></div>
+			<div class="derpy_mps_boutons">
+				{S_HIDDEN_FIELDS}
+				<!-- BEGIN switch_save -->
+				<input class="button1" type="submit" name="save" value="{L_SAVE_MARKED}" />
+				<!-- END switch_save -->
+				<!-- BEGIN switch_move_profile -->
+				<input class="button1" type="submit" name="moveprofile" value="{L_MOVE_PROFILE_MARKED}" />
+				<!-- END switch_move_profile -->
+				<!-- BEGIN switch_mark_as_read -->
+				<input class="button1" type="submit" name="mark_as_read" value="{switch_mark_as_read.L_MARK_AS_READ}" />
+				<input class="button1" type="submit" name="mark_as_unread" value="{switch_mark_as_read.L_MARK_AS_UNREAD}" />
+				<!-- END switch_mark_as_read -->
+				<input class="button2" type="submit" name="delete" value="{L_DELETE_MARKED}" />
+				<input class="button2" type="submit" name="deleteall" value="{L_DELETE_ALL}" />
+			</div>
+		</div>
+	</div>
+
+</form>
