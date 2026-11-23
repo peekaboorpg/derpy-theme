@@ -2802,8 +2802,8 @@ div#chatbox > p {
   color: var(--derpy_coul2);
 }
 #chatbox .msg span[style="color: #444444"],
-#message[style*="color: rgb(68, 68, 68);"]{
-    color:var(--derpy_txt)!important;
+#message[style*="color: rgb(68, 68, 68);"] {
+  color: var(--derpy_txt) !important;
 }
 div#divcolor-preview[style="background-color: rgb(68, 68, 68);"] {
   background-color: var(--derpy_txt) !important;
@@ -2819,11 +2819,14 @@ div#divcolor-preview[style="background-color: rgb(68, 68, 68);"] {
     border: 0;
     grid-column: 1/3;
   }
+  #chatbox:has(+ #chatbox_footer[style="display: none;"]) {
+    border-radius: 0 0 20px 20px;
+  }
 }
 #chatbox_messenger_form .right-box input[type="checkbox"]:checked + label {
   border: 2px solid var(--derpy_acct2);
 }
 /*-Couleurs de groupes sur la CB-*/
 #chatbox .user[style="color:COULEURHEXA"] strong {
-color:var(--derpy_grpID);
+  color: var(--derpy_grpID);
 }
