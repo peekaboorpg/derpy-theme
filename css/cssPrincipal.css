@@ -229,7 +229,19 @@ select {
   font-size: 1rem;
   color: var(--derpy_txt);
 }
-
+.error {
+  margin: 15px 0 0;
+  border: 1px solid firebrick;
+  border-radius: 15px;
+  padding: 15px;
+  color: firebrick;
+}
+.error .ion-ios-close-outline {
+  font-size: 2rem;
+}
+.error > p {
+  margin: 6px 0 0;
+}
 input[type="radio"],
 input[type="checkbox"] {
   appearance: none;
