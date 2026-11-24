@@ -1,0 +1,252 @@
+<style>
+	#derpy_mps_menu {
+		list-style: none;
+		padding: 0;
+		margin: -3px -3px 9px;
+		display: flex;
+		flex-wrap: wrap;
+	}
+	#derpy_mps_menu li {
+		margin: 5px;
+		padding: 5px 16px;
+		border-radius:6px;
+		position: relative;
+		z-index: 1;
+		background-color:var(--derpy_fond2);
+		font-weight:700
+	}
+	#derpy_mps_menu li a {
+		color: var(--derpy_txt);
+	}
+	.derpy_sujs_outils + .panel {
+		margin-top: 0;
+	}
+	.derpy_mp_bloc {
+		display: flex;
+		flex-wrap: wrap;
+		margin: -12px;
+		justify-content: center;
+	}
+	.derpy_mp_head {
+		flex-basis: 100%;
+		margin:12px;
+		background: var(--derpy_groupe);
+		border-radius: 15px;
+		padding: 12px 30px;
+		font-size: 3rem;
+		font-family: var(--derpy_font_titres);
+		line-height: 1;
+	}
+	.derpy_mp_head span[class][style] > strong {
+		color: var(--derpy_fond2);
+	}
+	.derpy_mp_content {
+		flex-basis: 350px;
+		flex-grow: 1;
+		margin: 12px;
+		color: var(--derpy_txt);
+		display: flex;
+		flex-direction: column;
+	}
+	.derpy_mp_boutons {
+		flex-basis: 100%;
+		margin: 12px;
+		background: var(--derpy_fond2);
+		border-radius: 15px;
+		padding: 15px;
+		justify-content: end;
+		display: flex;
+		flex-wrap: wrap;
+	}
+	.derpy_mp_avatar {
+		border: 1px solid var(--derpy_acct);
+		padding: 20px;
+		border-radius: 15px;
+	}
+	.derpy_mp_avatar img{
+		border-radius:6px;
+	}
+	.derpy_mp_contact {
+		margin: 12px 0 0;
+		display: flex;
+	}
+	.derpy_mp_post {
+		background: var(--derpy_fond2);
+		border-radius: 15px;
+		padding: 25px;
+		flex-grow: 1;
+		margin: 2px 0 0;
+	}
+	.derpy_mp_infos {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+	}
+	.derpy_suj_outils {
+		list-style: none;
+		padding: 0;
+		display: flex;
+		margin: 6px;
+	}
+	.derpy_mp_hr {
+		margin: 6px;
+		height: 1px;
+		flex-basis: 50px;
+		flex-grow: 1;
+		background: var(--derpy_acct);
+	}
+	.derpy_mp_autrec {
+		margin: 6px;
+		font-family: var(--derpy_font_titres);
+		text-transform: uppercase;
+		font-size: 1.4rem;
+		line-height: 1;
+	}
+	.derpy-outil {
+		margin: 0 4px;
+	}
+	.derpy-outil:empty, .derpy-outil img, .derpy_mp_contact img {
+		display: none;
+	}
+	.derpy-outil a {
+		color: var(--derpy_txt);
+	}
+	.derpy-quote a::before {
+		content: 'citer';
+	}
+	.derpy-edit a::before {
+		content: '\00E9 diter';
+	}
+	.derpy_mp_post > h2 {
+		margin: 0 0 20px;
+		font-family: var(--derpy_font_titres);
+		font-weight: 400;
+		font-size: 2.5rem;
+		line-height: 1;
+		color: var(--derpy_coul1);
+		background-color: var(--derpy_coul1);
+		background-image: var(--derpy_deg);
+		background-size: 100%;
+		-webkit-background-clip: text;
+		-moz-background-clip: text;
+		-webkit-text-fill-color: transparent;
+		-moz-text-fill-color: transparent;
+		display: inline-flex;
+	}
+	.derpy_mp_contact a:has(img[src$="www.png"])::before {
+		content: 'Fiche';
+	}
+	.derpy_mp_contact a {
+		text-transform: uppercase;
+		font-family: var(--derpy_font_titres);
+		font-weight: 400;
+		border: 1px solid;
+		color: var(--derpy_groupe);
+		padding: 2px 12px;
+		border-radius: 7px;
+		font-size: 1.3rem;
+		line-height: 1;
+		margin: 3px;
+		flex-grow: 1;
+		text-align: center;
+	}
+	.signature_div {
+		border-top: 1px solid var(--derpy_acct);
+	}
+	.derpy_mp_boutons .button2 {
+		background: var(--derpy_acct);
+	}
+	.derpy_mp_profil {
+		margin: 12px;
+	}
+	.derpy_mp_boutons input {
+		margin: 5px;
+	}
+</style>
+<ul id="derpy_mps_menu">
+	<li>{INBOX}</li>
+	<li>{SENTBOX}</li>
+	<li>{OUTBOX}</li>
+	<li>{SAVEBOX}</li>
+</ul>
+
+<form action="{S_PRIVMSGS_ACTION}" method="post">
+
+	<h1 class="page-title">{BOX_NAME} · {L_MESSAGE}</h1>
+
+	<div class="derpy_sujs_outils">
+		<div class="derpy_sujs_boutons">
+			<a href="{POST_PM_URL}" title="Créer un nouveau mp" class="derpy_sujs_btn_new">Nouveau</a>
+			<!-- BEGIN switch_post_reply -->				
+			<a href="{REPLY_PM_URL}" title="Répondre au mp" class="derpy_sujs_btn_rep">
+				<span class="derpy_sujs_rep">Répondre</span>
+			</a>
+			<!-- END switch_post_reply -->
+		</div>
+	</div>
+	<div class="panel">
+		<div class="inner">
+			<fieldset>
+				<div class="derpy_mp_bloc">
+					<div class="derpy_mp_head">{MESSAGE_FROM}</div>
+					<script>
+						let idgroupe = document.querySelector('.derpy_mp_head span').classList[0];
+						console.log(idgroupe);
+						document.querySelector('.derpy_mp_bloc').classList.add(idgroupe);
+					</script>
+					<div class="derpy_mp_profil">
+						<div class="derpy_mp_avatar">{AVATAR_FROM}</div>
+						<!-- BEGIN switch_user_contact -->
+						<div class="derpy_mp_contact">{PM_IMG} {WWW_IMG}</div>
+						<!-- END switch_user_contact -->
+					</div>
+					<div class="derpy_mp_content">
+						<div class="derpy_mp_infos">
+							<div class="derpy_mp_autrec">{L_FROM} {MESSAGE_FROM} {L_TO} {MESSAGE_TO} · {POST_DATE}</div>
+							<div class="derpy_mp_hr"></div>
+							<ul class="derpy_suj_outils">
+								<!-- BEGIN switch_quote -->
+                                <li class="derpy-outil derpy-quote">
+                                    {QUOTE_PM_IMG}
+                                </li>
+								<!-- END switch_quote -->
+                                <li class="derpy-outil derpy-edit">
+                                    {EDIT_PM_IMG}
+                                </li>
+                            </ul>
+						</div>
+						<div class="derpy_mp_post">
+							<h2>{POST_SUBJECT}</h2>
+							<div class="derpy_mp_postbody">
+								{MESSAGE}
+							</div>
+						</div>
+					</div>
+					<div class="derpy_mp_boutons">
+						{S_HIDDEN_FIELDS}
+						<!-- BEGIN switch_save -->
+						<input class="button1" type="submit" name="save" value="{L_SAVE_MSG}" />&nbsp;&nbsp;
+						<!-- END switch_save -->
+						<!-- BEGIN switch_move_profile -->
+						<input class="button1" type="submit" name="moveprofile" value="{L_MOVE_PROFILE}" />&nbsp;&nbsp;
+						<!-- END switch_move_profile -->
+						<input class="button2" type="submit" name="delete" value="{L_DELETE_MSG}" />
+					</div>
+				</div>
+			</fieldset>
+		</div>
+	</div>
+
+</form>
+
+<!-- BEGIN switch_review_box -->
+{TOPIC_REVIEW_BOX}
+<!-- END switch_review_box -->
+
+<!-- BEGIN switch_image_resize -->
+<script type="text/javascript">
+//<![CDATA[
+$(resize_images({ 'selector' : '.derpy_mp_postbody', 'max_width' : {switch_image_resize.IMG_RESIZE_WIDTH}, 'max_height' : {switch_image_resize.IMG_RESIZE_HEIGHT} }));
+//]]>
+</script>
+<!-- END switch_image_resize -->
