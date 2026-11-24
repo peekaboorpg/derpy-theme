@@ -1,0 +1,52 @@
+<div class="page-title">{L_PREVIEW}</div>
+<style>
+	.derpy_mp_autrec {
+		font-family: var(--derpy_font_titres);
+		text-transform: uppercase;
+		font-size: 1.4rem;
+		line-height: 1;
+	}
+	.derpy_mp_post > h2 {
+		margin: 0 0 20px;
+		font-family: var(--derpy_font_titres);
+		font-weight: 400;
+		font-size: 2.5rem;
+		line-height: 1;
+		color: var(--derpy_coul1);
+		background-color: var(--derpy_coul1);
+		background-image: var(--derpy_deg);
+		background-size: 100%;
+		-webkit-background-clip: text;
+		-moz-background-clip: text;
+		-webkit-text-fill-color: transparent;
+		-moz-text-fill-color: transparent;
+		display: inline-flex;
+	}
+	.derpy_mp_post {
+		background: var(--derpy_fond2);
+		border-radius: 15px;
+		padding: 25px;
+		flex-grow: 1;
+		margin: 9px 0 0;
+	}
+	.signature_div {
+		border-top: 1px solid var(--derpy_acct);
+	}
+</style>
+<div id="preview" class="panel">
+	<div class="inner">
+		<fieldset>
+			<div class="derpy_mp_content">
+				<div class="derpy_mp_infos">
+					<div class="derpy_mp_autrec">{L_FROM} {MESSAGE_FROM} {L_TO} {MESSAGE_TO} · {POST_DATE}</div>
+				</div>
+				<div class="derpy_mp_post">
+					<h2>{POST_SUBJECT}</h2>
+					<div class="derpy_mp_postbody">
+						{MESSAGE_NEW}
+					</div>
+				</div>
+			</div>
+		</fieldset>
+	</div>
+</div>
