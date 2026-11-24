@@ -1,0 +1,77 @@
+<!-- BEGIN switch_inline_mode -->
+<h2 class="page-title">{L_TOPIC_REVIEW}</h2>
+<!-- END switch_inline_mode -->
+<style>
+	.derpy_mp_revue fieldset {
+		margin-bottom: 15px;
+	}
+	.derpy_mp_revue fieldset:last-child {
+		margin-bottom: 0;
+	}
+	.derpy_mp_revue_bloc {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+	}
+	.derpy_mp_revue_cadre {
+		flex-grow: 1;
+		margin: 12px;
+		display: flex;
+		flex-direction: column;
+	}
+	.derpy_mp_revue_infos {
+		margin: 12px;
+		flex-basis: 200px;
+	}
+	.panel fieldset.derpy_mp_revue_bloc {
+		padding: 13px;
+	}
+	.derpy_mp_revue .derpy_mp_avatar img {
+		aspect-ratio: 1;
+		object-fit: cover;
+		width: 100%;
+	}
+	.derpy_mp_nom {
+		text-transform: uppercase;
+		font-family: var(--derpy_font_titres);
+		font-size: 1.6rem;
+		text-align: center;
+		line-height: 1;
+		margin: 12px 0 0;
+	}
+	.derpy_mp_revue_content {
+		flex-grow: 1;
+		background: var(--derpy_fond2);
+		border-radius: 15px;
+		padding: 25px;
+	}
+	.derpy_mp_revue_content .h3 {
+		margin: 0 0 12px;
+	}
+</style>
+<div class="panel derpy_mp_revue">
+	<div class="inner">
+		<!-- BEGIN postrow -->
+		<fieldset class="derpy_mp_revue_bloc {postrow.CURRENT_MSG}">
+			<div class="derpy_mp_revue_infos">
+				<div class="derpy_mp_avatar">
+					{postrow.POSTER_AVATAR}
+				</div>
+				<div class="derpy_mp_nom">{postrow.POSTER_NAME}</div>
+			</div>
+			<div class="derpy_mp_revue_cadre">
+				<div class="derpy_mp_autrec">{postrow.L_TOPIC_BY} {postrow.POSTER_NAME} · {postrow.L_TOPIC_ON} {postrow.POST_DATE}</div>
+				<div class="derpy_mp_revue_content">
+					<div class="h3">{postrow.POST_SUBJECT_NEW}</div>
+					<div class="derpy_mp_revue_postbody">
+						{postrow.MESSAGE}
+					</div>
+				</div>
+			</div>
+		</fieldset>
+		<!-- END postrow -->
+	</div>
+</div>
+<div class="pagination">
+    {PM_PAGINATION}
+</div>

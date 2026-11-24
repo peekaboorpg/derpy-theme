@@ -182,8 +182,10 @@
 					<script>
 						let mpperc = document.querySelector('.derpy_mps_boxsize').innerText;
 						let mppercent = parseInt(mpperc.match(/\d+/));
-						let barre = document.querySelector('.derpy_mps_intbarre');
-						barre.setAttribute('style','width:'+ mppercent +'%');
+						if (mppercent){
+							let barre = document.querySelector('.derpy_mps_intbarre');
+							barre.setAttribute('style','width:'+ mppercent +'%');
+						}
 					</script>
 				</div>
 				<div class="derpy_mps_trier">
