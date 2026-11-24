@@ -1,13 +1,16 @@
 <style>
+    .derpy_profil:not([class*="group-"]){        
+        --derpy_groupe: var(--derpy_acct2);
+    }
     .derpy_profil {
         background: var(--derpy_fond2);
         margin: 15px 0 0;
         border-radius: 20px;
         padding: 15px;
-        --derpy_coulgroupe: var(--derpy_acct2);
+        color: var(--derpy_txt);
     }
     .derpy_profil_cadre {
-        background: var(--derpy_coulgroupe);
+        background: var(--derpy_groupe);
         padding: 1px;
         border-radius: 15px;
     }
@@ -24,7 +27,7 @@
         margin: 0 0 20px 0;
         display: flex;
         justify-content: end;
-        background: var(--derpy_coulgroupe);
+        background: var(--derpy_groupe);
         border-radius: 15px;
         height: 125px;
         overflow: hidden;
@@ -52,7 +55,7 @@
         content: '';
         position: absolute;
         inset: 0;
-        background: var(--derpy_coulgroupe);
+        background: var(--derpy_groupe);
         mix-blend-mode: multiply;
         opacity: .5;
         z-index: 1;
@@ -170,7 +173,7 @@
         flex-wrap: wrap;
     }
     .derpy_profil_derco {
-        color: var(--derpy_coulgroupe);
+        color: var(--derpy_groupe);
         font-weight: 600;
     }
     .derpy_profil_derco strong {
@@ -255,8 +258,8 @@
         text-transform: uppercase;
         font-family: var(--derpy_font_titres);
         font-weight: 400;
-        border: 1px solid var(--derpy_coulgroupe);
-        color: var(--derpy_coulgroupe);
+        border: 1px solid var(--derpy_groupe);
+        color: var(--derpy_groupe);
         padding: 2px 12px;
         border-radius: 7px;
         font-size: 1.3rem;
@@ -293,14 +296,14 @@
     }
     .derpy_profil_stats a {
         flex-grow: 1;
-        background: var(--derpy_coulgroupe);
+        background: var(--derpy_groupe);
         margin: 3px;
         text-align: center;
         display: block;
         text-transform: uppercase;
         font-family: var(--derpy_font_titres);
         font-weight: 400;
-        border: 1px solid var(--derpy_coulgroupe);
+        border: 1px solid var(--derpy_groupe);
         color: var(--derpy_fond2);
         padding: 2px 12px;
         border-radius: 7px;
@@ -318,7 +321,7 @@
         content: unset;
     }
     .derpy_profil_inputs input[type="radio"]:checked {
-        background: var(--derpy_coulgroupe);
+        background: var(--derpy_groupe);
     }
     .derpy_profil_champ_content, 
     .derpy_profil_champ_label {
@@ -336,7 +339,7 @@
     }
     .derpy_profil_champ_label, .derpy_profil_rpg_label {
         font-weight: 700;
-        color: var(--derpy_coulgroupe);
+        color: var(--derpy_groupe);
     }
     .derpy_profil_champ_com:has(.derpy_profil_champ_comlabel img[alt='Commentaires']){
         display:block
@@ -442,13 +445,13 @@
             border-radius: 0;
         }
         .derpy_profil_nomrang {
-            background: var(--derpy_coulgroupe);
+            background: var(--derpy_groupe);
             border-radius: 15px 0 0 15px;
         }
         .derpy_profil_rangimg {
             flex-shrink: 0;
             min-width: 15px;
-            background: var(--derpy_coulgroupe);
+            background: var(--derpy_groupe);
             border-radius: 0 15px 15px 0;
         }
         .derpy_profil_rangimg > img {
@@ -528,6 +531,14 @@
                         const contenu = document.querySelector('.derpy_profil_nom').innerHTML;
                         const pseudo = contenu.substring(17, contenu.length);
                         document.querySelector('.derpy_profil_nom').innerHTML = pseudo;
+
+                        document.querySelectorAll('.derpy_profil').forEach((itm) =>{
+                            let idgroupe = itm.querySelector('.derpy_profil_nom span');
+                            if(idgroupe){
+                                let classgroupe = idgroupe.classList[0];
+                                itm.classList.add(classgroupe);
+                            }
+                        });
                     </script>
                     <div class="derpy_profil_rang">{POSTER_RANK}</div>
                 </div>

@@ -2,12 +2,13 @@
 	#derpygrp_ct{
 		display:none;
 	}
-	.derpyldm_membre:not(:has([class^="group-"])), .derpygrp_title {
+	.derpyldm_membre:not([class*="group-"]),
+	.derpygrp_title:not([class*="group-"]) {
 		--derpy_groupe: var(--derpy_acct2);
 	}
 	.derpygrp_title{
 		background-image:unset;
-		background-color:var(--derpy_coulgroupe);
+		background-color:var(--derpy_groupe);
 	}
 	.derpygrp_title .usr_grp_clr{
 		color:var(--derpy_fond2)!important;
@@ -160,16 +161,18 @@
     </div>
 </div>
 <script>
-	groupMod('3');
-	groupMod('4');
-	groupMod('5');
-	groupMod('6');
-	groupMod('7');
+    document.querySelectorAll('.derpyldm_membre').forEach((itm) =>{
+        let idgroupe = itm.querySelector('.derpyldm_nom span');
+        if(idgroupe){
+            let classgroupe = idgroupe.classList[0];
+            itm.classList.add(classgroupe);
+        }
+    });
 
-	/* la fonction qui ajoute la class pour chaque couleur de groupe */
-    function groupMod(numero) {
-        $('.derpyldm_membre:has(a[href^="/u"] .group-'+numero+')').addClass('group-'+numero);
-    }
+	let nompremier = document.querySelector('.derpyldm_nom span');
+	if (nompremier){
+		document.querySelector('.derpygrp_title').classList.add(nompremier.classList[0]);
+	}
 </script>
 
 <div class="pagination">

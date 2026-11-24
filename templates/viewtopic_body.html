@@ -57,14 +57,15 @@
     padding: 15px;
     background: var(--derpy_fond2);
     border-radius: 20px;
-    --derpy_coulgroupe: var(--derpy_acct2);
+    --derpy_groupe: var(--derpy_acct2);
 }
 
 .derpy_suj_cadre {
     margin: 0 0 15px;
-    background: var(--derpy_coulgroupe);
+    background: var(--derpy_groupe);
     border-radius: 10px;
     padding: 1px;
+    color: var(--derpy_txt);
 }
 
 .derpy_suj_cadre:last-child {
@@ -164,7 +165,7 @@
     margin: 0 0 20px;
     display: flex;
     justify-content: end;
-    background: var(--derpy_coulgroupe);
+    background: var(--derpy_groupe);
     border-radius: 15px;
     height: 125px;
     overflow: hidden;
@@ -221,7 +222,7 @@
     content: '';
     position: absolute;
     inset: 0;
-    background: var(--derpy_coulgroupe);
+    background: var(--derpy_groupe);
     mix-blend-mode: multiply;
     opacity: .5;
     z-index: 1;
@@ -274,7 +275,7 @@
 }
 
 .derpy_suj_profil_nomstatut {
-    background: var(--derpy_coulgroupe);
+    background: var(--derpy_groupe);
     border-radius: 7px;
     font-family: var(--derpy_font_titres);
     text-transform: uppercase;
@@ -350,7 +351,7 @@
 }
 
 .derpy_suj_profil_champs input:checked {
-    background: var(--derpy_coulgroupe);
+    background: var(--derpy_groupe);
 }
 
 .derpy_suj_profil_champs input:checked::before {
@@ -363,7 +364,7 @@
 
 .derpy_suj_prof_chp .label,
 .derpy_suj_prof_content_rpg .gen:not([id]) {
-    color: var(--derpy_coulgroupe);
+    color: var(--derpy_groupe);
     font-weight: 800;
 }
 
@@ -411,8 +412,8 @@
     text-transform: uppercase;
     font-family: var(--derpy_font_titres);
     font-weight: 400;
-    border: 1px solid var(--derpy_coulgroupe);
-    color: var(--derpy_coulgroupe);
+    border: 1px solid var(--derpy_groupe);
+    color: var(--derpy_groupe);
     padding: 2px 12px;
     border-radius: 7px;
     font-size: 1.3rem;
@@ -473,7 +474,7 @@
     font-family: var(--derpy_font_titres);
     text-transform: uppercase;
     line-height: 1;
-    color: var(--derpy_coulgroupe);
+    color: var(--derpy_groupe);
     font-weight: 600;
     margin: 8px 0;
 }
@@ -705,14 +706,14 @@
     }
 
     .derpy_suj_nomrang {
-        background: var(--derpy_coulgroupe);
+        background: var(--derpy_groupe);
         border-radius: 15px 0 0 15px;
     }
 
     .derpy_suj_rangimg {
         flex-shrink: 0;
         min-width: 15px;
-        background: var(--derpy_coulgroupe);
+        background: var(--derpy_groupe);
         border-radius: 0 15px 15px 0;
     }
 
@@ -1004,6 +1005,15 @@ showHiddenMessage = function(id) {
                         <div class="derpy_suj_header">
                             <div class="derpy_suj_nomrang">
                                 <div class="derpy_suj_nom">{postrow.displayed.POSTER_NAME}</div>
+                                <script>
+                                    document.querySelectorAll('.derpy_suj_cadre').forEach((itm) =>{
+                                        let idgroupe = itm.querySelector('.derpy_suj_nom span');
+                                        if(idgroupe){
+                                            let classgroupe = idgroupe.classList[0];
+                                            itm.classList.add(classgroupe);
+                                        }
+                                    });
+                                </script>
                                 <div class="derpy_suj_rang">{postrow.displayed.POSTER_RANK_NEW}</div>
                             </div>
                             <div class="derpy_suj_rangimg">
