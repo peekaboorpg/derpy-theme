@@ -219,7 +219,9 @@ dl > dd {
 dd .inputbox {
   width: 100%;
 }
-
+.derpy_sceditor .inputbox {
+  width: unset !important;
+}
 select {
   background: var(--derpy_fond2);
   border: 1px solid var(--derpy_acct);
@@ -276,7 +278,51 @@ input[type="radio"]:checked::before {
 input[disabled] {
   opacity: 0.4;
 }
-
+blockquote cite {
+  display: block;
+  font-style: normal;
+  font-family: var(--derpy_font_titres);
+  font-size: 1.3rem;
+  color: var(--derpy_coul1);
+}
+.codebox {
+  display: block;
+  margin: 0;
+}
+.codebox dt {
+  background: var(--derpy_deg);
+  color: var(--derpy_blanc);
+  padding: 3px 15px;
+  border-radius: 20px 20px 0 0;
+  margin: 0;
+  font-weight: 700;
+}
+.spoiler:has([hidden]) .spoiler_title {
+  border-radius: 20px;
+}
+.codebox dd {
+  border: 1px solid var(--derpy_acct);
+  border-top: 0;
+  border-radius: 0 0 20px 20px;
+}
+.codebox code {
+  padding: 9px 15px;
+  display: block;
+}
+.spoiler .hidden {
+  padding: 10px 20px;
+}
+code.hljs {
+  background: unset;
+  color: var(--derpy_txt);
+}
+.codebox:not(.spoiler) dt {
+  display: flex;
+  justify-content: space-between;
+}
+.selectCode {
+  font-weight: 400;
+}
 .derpy_titre {
   margin: 0 0 9px;
   display: flex;
