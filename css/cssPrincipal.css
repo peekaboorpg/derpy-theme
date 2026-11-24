@@ -70,20 +70,13 @@ html {
 /*-Groupes-*/
 .group-ID {
   --derpy_groupe: var(--derpy_grpID);
-  color: var(--derpy_grpID);
+  --derpy_imggroupe: url(URL DE LIMAGE);
+  color: var(--derpy_groupe);
 }
 
-/*--Groupes dans les sujets et les profils--*/
 .derpy_suj_cadre,
 .derpy_profil {
   /*-Image de groupe pour les invités-*/
-  --derpy_imggroupe: url(URL DE LIMAGE);
-}
-
-.derpy_suj_cadre:has(.derpy_suj_nom .group-ID),
-.derpy_profil:has(.derpy_profil_nom .group-ID),
-.derpygrp_title:has(~ form .group-ID) {
-  --derpy_coulgroupe: var(--derpy_grpID);
   --derpy_imggroupe: url(URL DE LIMAGE);
 }
 
@@ -219,7 +212,7 @@ dl > dd {
 dd .inputbox {
   width: 100%;
 }
-.derpy_sceditor .inputbox {
+.derpy_nommp .inputbox {
   width: unset !important;
 }
 select {
@@ -311,6 +304,9 @@ blockquote cite {
 }
 .spoiler .hidden {
   padding: 10px 20px;
+}
+.spoiler:has([hidden]) dd{
+  border:0;
 }
 code.hljs {
   background: unset;
