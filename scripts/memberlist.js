@@ -41,13 +41,8 @@ $(document).ready(function() {
                            /* montrer la liste des membres isotopée */
                            displayMembers();
 
-                           /* MODIFS DES PARAMETRES DE GROUPES */
-                           /* éxecuter les fonctions qui ajoutent une class pour chaque couleur de groupe */
-                           groupMod('3');
-                           groupMod('4');
-                           groupMod('5');
-                           groupMod('6');
-                           groupMod('7');
+                           /* éxecuter la fonctions qui ajoute une class pour chaque couleur de groupe */
+                           groupMod();
 
                            return;
                        }
@@ -81,8 +76,11 @@ $(document).ready(function() {
        
 
        /* la fonction qui ajoute la class pour chaque couleur de groupe */
-       function groupMod(numero) {
-           $(itemSelector+':has(a[href^="/u"] .group-'+numero+')').addClass('group-'+numero);
+       function groupMod() {
+        document.querySelectorAll(itemSelector).forEach((itm) =>{
+            itm.querySelector(pseudoMembre + ' span').classList[0];
+            itm.classList.add(idgroupe);
+        });
        }
 
        /* Fonction qui ajoute la liste à #memberlist et qui l'isotope */
