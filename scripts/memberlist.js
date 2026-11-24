@@ -71,14 +71,13 @@ $(document).ready(function() {
                    
                });
 
-
        }
        
 
        /* la fonction qui ajoute la class pour chaque couleur de groupe */
        function groupMod() {
         document.querySelectorAll(itemSelector).forEach((itm) =>{
-            itm.querySelector(pseudoMembre + ' span').classList[0];
+            let idgroupe = itm.querySelector(pseudoMembre + ' span').classList[0];
             itm.classList.add(idgroupe);
         });
        }
