@@ -322,6 +322,7 @@ code.hljs {
 }
 .selectCode {
   font-weight: 400;
+  cursor:pointer;
 }
 .derpy_titre {
   margin: 0 0 9px;
@@ -2036,7 +2037,15 @@ table#checkboxes th:nth-child(3)::before {
   display: none;
   height: auto;
 }
-
+.ucp-main .award_tooltiptext {
+  left: 50%;
+  transform: translate(-50%, 90%);
+}
+.ucp-main .award_tooltiptext::after {
+  transform: rotate(135deg) translateX(50%);
+  top: -11px;
+  left: 50%;
+}
 /*-Footer-*/
 .derpy_footer {
   background: var(--derpy_fond);
